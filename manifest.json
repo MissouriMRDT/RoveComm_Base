@@ -517,6 +517,13 @@
         },
         "Auger": {
             "Ip": "192.168.2.108",
+             "Enums": {
+                "LEDSTATE": {
+                    "OFF": 0,
+                    "WHITE": 1,
+                    "UV": 2
+                }
+            },
             "Commands": {
                 "AugerAxis": {
                     "dataId": 9000,
@@ -551,17 +558,23 @@
                 "LED": {
                     "dataId": 9005,
                     "dataType": "UINT8_T",
-                    "dataCount": 4,
-                    "comments": "[White, 365, 405, 500] (brightness 0 - 255)"
+                    "dataCount": 1,
+                    "comments": "[Enum (LEDSTATE)] (0-2)"
                 },
-                "AugerServo": {
+                "SoilWashServo": {
                     "dataId": 9006,
                     "dataType": "INT16_T",
+                    "dataCount": 1,
+                    "comments": "[Servo Position] (0 - 180)"
+                },
+                "ChemicalWashServo": {
+                    "dataId": 9007,
+                    "dataType": "INT16_T",
                     "dataCount": 2,
-                    "comments": "[AFFilters, SoilTrapdoor] (0 - 180)"
+                    "comments": "[Servo Position] (0 - 180)"
                 },
                 "AugerGimbal": {
-                    "dataId": 9007,
+                    "dataId": 9008,
                     "dataType": "INT16_T",
                     "dataCount": 2,
                     "comments": "[Pan, Tilt] (0 - 180)"
@@ -686,6 +699,18 @@
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "Clear queued permanent obstacles."
+                },
+                "DriveClawAxis": {
+                    "dataId": 11012,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Motor Power] (-1.0 - 1.0)"
+                },
+                "DriveClawEndEffector": {
+                    "dataId": 11013,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Motor Power] (-1.0 - 1.0)"
                 }
             },
             "Telemetry": {
@@ -902,32 +927,38 @@
                     "dataCount": 1,
                     "comments": "[Camera]"
                 },
-                "ToggleStream": {
+                "TakePano": {
                     "dataId": 14001,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Camera]"
+                },
+                "ToggleStream": {
+                    "dataId": 14002,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
                     "comments": "[Camera, Action] (id, 0: Shutdown 1: Startup 2: Restart)"
                 },
                 "AdjustBrightness": {
-                    "dataId": 14002,
+                    "dataId": 14003,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
                     "comments": "[Camera, Brightness] (id, 0 - 255)"
                 },
                 "AdjustContrast": {
-                    "dataId": 14003,
+                    "dataId": 14004,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
                     "comments": "[Camera, Contrast] (id, 0 - 255)"
                 },
                 "AdjustSaturation": {
-                    "dataId": 14004,
+                    "dataId": 14005,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
                     "comments": "[Camera, Saturation] (id, 0 - 255)"
                 },
                 "AdjustHue": {
-                    "dataId": 14005,
+                    "dataId": 14006,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
                     "comments": "[Camera, Hue] (id, 0 - 255)"
@@ -949,6 +980,18 @@
                     "dataType": "INT32_T",
                     "dataCount": 2,
                     "comments": "[Camera, Exposure]"
+                },
+                "SetStreamBinaryArguments": {
+                    "dataId": 14011,
+                    "dataType": "CHAR",
+                    "dataCount": 16384,
+                    "comments": "[Arguments] (0x1f delimited, 0x00 terminated list with maximum length of 16383 characters for RPi-Camera/config.toml/ffmpeg_arguments, first byte is camera index. See RPI-Camera/config.toml for substitutions)"
+                },
+                "SetPictureArguments": {
+                    "dataId": 14012,
+                    "dataType": "CHAR",
+                    "dataCount": 16384,
+                    "comments": "[Arguments] (0x1f delimited, 0x00 terminated list with maximum length of 16383 characters for RPi-Camera/config.toml/picture_arguments, first byte is camera index. See RPI-Camera/config.toml for substitutions)"
                 }
             },
             "Telemetry": {
@@ -980,7 +1023,7 @@
                 }
             }
         },
-        "Raman": {
+        "AF": {
             "Ip": "192.168.3.105",
             "Commands": {
                 "InstrumentsAxis": {
@@ -1023,7 +1066,7 @@
             "Telemetry": {
                 "Position": {
                     "dataId": 16100,
-                    "dataType": "FLOAT_T",
+                    "dataType": "UINT16_T",
                     "dataCount": 2,
                     "comments": "[InstrumentsAxis, TOF] (mm, mm)"
                 },
