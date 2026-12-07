@@ -939,48 +939,6 @@
                     "dataCount": 2,
                     "comments": "[Camera, Action] (id, 0: Shutdown 1: Startup 2: Restart)"
                 },
-                "AdjustBrightness": {
-                    "dataId": 14003,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Brightness] (id, 0 - 255)"
-                },
-                "AdjustContrast": {
-                    "dataId": 14004,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Contrast] (id, 0 - 255)"
-                },
-                "AdjustSaturation": {
-                    "dataId": 14005,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Saturation] (id, 0 - 255)"
-                },
-                "AdjustHue": {
-                    "dataId": 14006,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Hue] (id, 0 - 255)"
-                },
-                "SetWhiteBalance": {
-                    "dataId": 14008,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Temperature]"
-                },
-                "AdjustBacklightContrast": {
-                    "dataId": 14009,
-                    "dataType": "UINT8_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, BacklightContrast]"
-                },
-                "SetExposure": {
-                    "dataId": 14010,
-                    "dataType": "INT32_T",
-                    "dataCount": 2,
-                    "comments": "[Camera, Exposure]"
-                },
                 "SetStreamBinaryArguments": {
                     "dataId": 14011,
                     "dataType": "CHAR",
