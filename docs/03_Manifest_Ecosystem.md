@@ -5,15 +5,15 @@ title: "03. The Manifest Ecosystem & Automated CI Pipeline"
 
 # Chapter 03: The Manifest Ecosystem & Automated CI Pipeline
 
-In a large collegiate robotics team with dozens of engineers writing code in C++, C#, Python, and Arduino across separate microcontrollers, Jetson computers, and ground station dashboards, packet definitions inevitably diverge if maintained manually. 
+Across MRDT, engineers write RoveComm nodes in C++, C#, Python, TypeScript, Swift, and Arduino. Maintaining packet IDs by hand across those repositories causes definitions to drift.
 
-To solve this, MRDT utilizes **`RoveComm_Base`** as the single authoritative source of truth. Every board IP, command, telemetry metric, error code, and enumeration is declared in a single JSON schema (`manifest.json`). Whenever a developer commits an update to `manifest.json`, an automated GitHub Actions CI pipeline regenerates human-readable documentation, emits cross-repository webhooks, updates git submodules across downstream language repositories, and triggers code generators to compile native language bindings (`RoveCommManifest.h`, `RoveCommBoards.cs`, etc.).
+To keep every implementation aligned, **`RoveComm_Base`** acts as the single source of truth. Every board IP, command, telemetry packet, error code, and enum lives in `manifest.json`. When `manifest.json` changes on `master`, GitHub Actions regenerates `README.md`, a webhook relay notifies downstream language repositories to open submodule-sync pull requests, and `RoveComm_CPP` regenerates its C++ header automatically.
 
 ---
 
 ## 1. Anatomy of `manifest.json`
 
-The root configuration of `manifest.json` defines protocol-wide network constants, primitive types, and system packets:
+The root of `manifest.json` defines protocol-wide constants, primitive types, and system packets:
 
 ```json
 {
@@ -49,7 +49,7 @@ The root configuration of `manifest.json` defines protocol-wide network constant
 
 ### Board Declaration Schema
 
-Under `RovecommManifest`, each physical board or virtual simulator is declared as an object containing its static IP address, commands, telemetry, errors, and enums:
+Under `RovecommManifest`, each physical board or simulator declares its static IP address, commands, telemetry, errors, and enums:
 
 ```json
 "Core": {
@@ -96,103 +96,78 @@ Under `RovecommManifest`, each physical board or virtual simulator is declared a
 
 ### Comment Formatting Conventions
 
-To allow automated parsers and downstream developers to understand packet semantics instantly, the `comments` string follows a strict convention:
+Keep `comments` strings in the following format so generated tables and readers see units and array order immediately:
 `"[Param1, Param2, ...] (Unit1, Unit2, ...) Description"`
 
-- **Parameter Names**: Wrapped in brackets `[...]` matching array indices.
-- **Units**: Wrapped in parentheses `(...)`, e.g., `(deg, m/s, A, V, mm)`. If a parameter is an enum, the enum name is placed in parentheses (e.g., `(DisplayState)`). If it is a normalized ratio, the range is specified: `(-1 - 1) -> (-100% - 100%)`.
-- **Textual Description**: Explains physical behavior, safety limits, or operational nuances.
+- Parameter names go in brackets `[...]` matching payload array indices.
+- Units or enum names go in parentheses `(...)`, such as `(deg, m/s, A, V, mm)` or `(DisplayState)`. Normalized ranges use `(-1 - 1) -> (-100% - 100%)`.
+- Any extra text explains physical behavior or safety limits.
 
 ---
 
 ## 2. Automated README Generation
 
-Inside `RoveComm_Base`, `.github/workflows/readme-generate.yml` runs whenever a commit is pushed to `master`:
+Inside `RoveComm_Base`, `.github/workflows/readme-generate.yml` runs on every push to `master`:
 
-```yaml
-name: Generate README from Manifest
-on:
-  push:
-    branches: ["master"]
-
-permissions:
-  contents: write
-
-jobs:
-  generate_readme:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Python environment
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run README generation script
-        run: |
-          python .github/scripts/readme-generate.py --json ./manifest.json --output ./README.md
-```
-
-The script `.github/scripts/readme-generate.py` parses `manifest.json`, validates schema structure, and formats every board, command, telemetry metric, and error into GitHub-Flavored Markdown tables. If changes are detected, it commits `README.md` directly back to `master` with the message `[Automated] Human Readable Manifest Update`.
+1. Checks out `master` with full history.
+2. Runs `python .github/scripts/readme-generate.py --json ./manifest.json --output ./README.md`.
+3. Commits and pushes `README.md` directly to `master` with `[Automated] Human Readable Manifest Update` if the output changed.
+4. Sends a `repository_dispatch` event (`"event_type": "rovecomm_sync"`) to `MissouriMRDT/RoveComm_CPP` using `secrets.RC_PAT_TOKEN`.
 
 ---
 
 ## 3. The Webhook Dispatch Pipeline
 
-Immediately after updating `README.md`, the workflow notifies downstream implementations via GitHub's `repository_dispatch` REST API:
+Multi-repo synchronization does not come from an organization-level GitHub webhook. Instead, `MissouriMRDT/RoveComm_Base` has a repository-level push webhook pointing to `https://rovecomm-sync-c13be8d177bc.herokuapp.com/webhook`.
 
-```yaml
-      - name: Update RoveComm_CPP
-        run: |
-          curl -L \
-          -X POST \
-          -H "Accept: application/vnd.github+json" \
-          -H "Authorization: Bearer ${{ secrets.RC_PAT_TOKEN }}" \
-          -H "X-GitHub-Api-Version: 2022-11-28" \
-          https://api.github.com/repos/MissouriMRDT/RoveComm_CPP/dispatches \
-          -d '{"event_type":"rovecomm_sync", "client_payload":{}}'
-```
+That endpoint runs an instance of `Byrdman32/github-action-on-webhook` (`server.py`). On each push event, the Flask app:
+
+1. Verifies the `X-Hub-Signature-256` HMAC signature against `WEBHOOK_SECRET`.
+2. Checks that `ref` is `refs/heads/master` and `"manifest.json"` is listed in `head_commit.modified`.
+3. Iterates over the comma-separated `REPOS` environment variable configured on Heroku and sends a `repository_dispatch` (`event_type: rovecomm_sync`) to each listed repository.
 
 ### End-to-End Synchronization Architecture
 
 ```text
-[Developer modifies manifest.json in RoveComm_Base]
-                         |
-                         v
-          [Push to RoveComm_Base:master]
-                         |
-                         v
-      [Workflow: readme-generate.yml executes]
-        +-- 1. python readme-generate.py -> commits README.md
-        \-- 2. Emits repository_dispatch (event_type: rovecomm_sync)
-                         |
-         +---------------+---------------+
-         |                               |
-         v                               v
-[RoveComm_CPP Workflow]         [RoveComm_CSharp Workflow]
-sync-rovecomm.yml               sync-rovecomm.yml
-         |                               |
-1. git submodule update         1. git submodule update
-   (--remote data/RoveComm)        (--remote data/RoveComm)
-2. Opens Automated PR to        2. Opens Automated PR to
-   development branch              development branch
-         |                               |
-         v                               v
-[Workflow: manifest.yml]        [Workflow: generate.yml]
-Runs tools/RoveComm/parser.py   Runs tools/generate_boards.py
-         |                               |
-Generates:                      Generates:
-src/RoveComm/RoveCommManifest.h RoveCommBoards.cs & Manifest.cs
-         |                               |
-3. Reviews & Merges PR          3. Reviews & Merges PR
-         |                               |
-         v                               v
-[Submodule & Code Updated]      [Submodule & Code Updated]
+[Push to RoveComm_Base:master]
+       |
+       +---------------------------------------+
+       |                                       |
+       v                                       v
+[readme-generate.yml]              [RoveComm_Base Repo Webhook]
+  1. Updates README.md               -> Heroku (github-action-on-webhook)
+  2. Dispatches rovecomm_sync        -> If manifest.json changed on master:
+     to RoveComm_CPP                    Dispatches rovecomm_sync to REPOS
+       |                                       |
+       +-------------------+-------------------+
+                           |
+                           v
+      [sync-rovecomm.yml in downstream repos]
+      (CPP, Swift, TypeScript, Python, Arduino, STM32_Ethernet)
+        1. git submodule update --remote
+        2. Creates branch sync/rovecomm-YYYYMMDD-HHMMSS
+        3. Opens PR (reviewer: MissouriMRDT/rovecomm-review)
+                           |
+                           v
+      [RoveComm_CPP only: manifest.yml]
+        1. Triggers on PRs to development touching data/RoveComm
+        2. Runs tools/RoveComm/parser.py -> src/RoveComm/RoveCommManifest.h
+        3. Force-pushes "** Automated - Manifest Update **" to PR branch
 ```
+
+### Downstream Repository Sync Coverage
+
+| Repository | Sync Workflow | Target Branch | Submodule Path | Automated Codegen |
+| :--- | :--- | :--- | :--- | :--- |
+| `RoveComm_CPP` | `sync-rovecomm.yml` | `development` | `data/RoveComm` | Yes (`manifest.yml` runs `tools/RoveComm/parser.py`) |
+| `RoveComm_Arduino` | `sync-rovecomm.yml` | `dev` | `manifest` | No (manual `src/manifest_parser.py`) |
+| `RoveComm_Python` | `sync-rovecomm.yml` | `dev` | `manifest` | None required |
+| `RoveComm_TypeScript` | `sync-rovecomm.yml` | `main` | `manifest` | None required |
+| `RoveComm_Swift` | `sync-rovecomm.yml` | `development` | `Sources/RoveComm_Swift/Resources/Manifest` | None required |
+| `RoveComm_STM32_Ethernet` | `sync-rovecomm.yml` | `master` | `manifest` | None required |
+| `RoveComm_CSharp` | None | `development` | `data/RoveComm` | No (manual `tools/parser.py`) |
+
+All `sync-rovecomm.yml` workflows authenticate `gh pr create` with `secrets.RC_PAT_TOKEN` (a personal access token owned by `Byrdman32`, which is why automated sync PRs appear authored by `Byrdman32`) and request review from `MissouriMRDT/rovecomm-review`.
 
 ---
 
@@ -200,67 +175,35 @@ src/RoveComm/RoveCommManifest.h RoveCommBoards.cs & Manifest.cs
 
 ### C++ Code Generation (`RoveComm_CPP`)
 
-In `MissouriMRDT/RoveComm_CPP`, the script `tools/RoveComm/parser.py` parses `data/RoveComm/manifest.json` and produces `src/RoveComm/RoveCommManifest.h`.
+In `MissouriMRDT/RoveComm_CPP`, `.github/workflows/manifest.yml` triggers on pull requests targeting `development` whenever `data/RoveComm`, `tools/RoveComm/parser.py`, or `.github/workflows/manifest.yml` changes. It runs `python parser.py` from `tools/RoveComm/` to regenerate `src/RoveComm/RoveCommManifest.h`, commits `** Automated - Manifest Update **`, and force-pushes back to the PR head branch.
 
-This header generates type-safe C++ namespaces and data structs:
+`CMakeLists.txt` compiles the committed `src/RoveComm/RoveCommManifest.h` directly and does not run `parser.py` at CMake configure or build time.
 
-```cpp
-namespace manifest
-{
-    namespace Core
-    {
-        const AddressEntry IP = {192, 168, 2, 110};
+### C# and Arduino Code Generation
 
-        namespace Commands
-        {
-            const ManifestEntry DriveLeftRight = {3000, FLOAT_T, 2};
-            const ManifestEntry DriveIndividual = {3001, FLOAT_T, 6};
-            const ManifestEntry StateDisplay = {3010, UINT8_T, 1};
-        }
+- **`RoveComm_CSharp`**: Does not have `sync-rovecomm.yml` or an automated manifest action. Update the submodule and regenerate bindings manually:
 
-        namespace Telemetry
-        {
-            const ManifestEntry MotorSpeeds = {3100, FLOAT_T, 6};
-            const ManifestEntry MotorCurrents = {3101, FLOAT_T, 6};
-        }
+  ```bash
+  git submodule update --recursive --remote
+  python ./tools/parser.py
+  ```
 
-        namespace Enums
-        {
-            enum class DisplayState
-            {
-                TELEOP = 0,
-                AUTONOMY = 1,
-                REACHED_GOAL = 2
-            };
-        }
-    }
-}
-```
-
-This guarantees compile-time validation: if a developer attempts to send an invalid data ID or mismatching data type in Autonomy Software, the C++ compiler catches it immediately.
-
-### C# Code Generation (`RoveComm_CSharp`)
-
-In `MissouriMRDT/RoveComm_CSharp`, `tools/generate_boards.py` and `tools/parser.py` generate strongly-typed classes:
-
-- **`RoveCommBoards.cs`**: Static definitions of each board with typed command methods and telemetry observables.
-- **`RoveCommManifest.cs`**: In-memory dictionary enabling dynamic packet lookup by name or `DataID` for the BaseStation UI and diagnostic logs.
+- **`RoveComm_Arduino`**: Receives `sync-rovecomm.yml` submodule PRs, but `src/manifest_parser.py` (which writes `src/RoveCommManifest.h`) is not wired to a GitHub Action and must be run manually when updating the header.
 
 ---
 
-## 5. How to Add a New Packet to RoveComm (Tutorial)
+## 5. How to Add a New Packet to `RoveComm_Base`
 
-When integrating a new sensor (such as the Doppler velocity sensor) or actuator into the rover network, follow this standard procedure:
+1. Clone `RoveComm_Base` and create a feature branch:
 
-1. **Clone `RoveComm_Base`**:
    ```bash
    git clone https://github.com/MissouriMRDT/RoveComm_Base.git
    cd RoveComm_Base
    git checkout -b feature/<sensor-name>-packet
    ```
 
-2. **Edit `manifest.json`**:
-   Navigate to the appropriate board section (e.g., `Nav` for navigation sensors). Choose an unused `dataId` in the board's range (e.g., `11100` for Nav telemetry):
+2. Edit `manifest.json` under the target board. Pick an unused `dataId` in that board's 1000-block (commands use `+000`, telemetry uses `+100`, errors use `+200`, and `dataId` must fit in `uint16_t` <= 65535):
+
    ```json
    "GPSVelocity": {
        "dataId": 11105,
@@ -270,13 +213,49 @@ When integrating a new sensor (such as the Doppler velocity sensor) or actuator 
    }
    ```
 
-3. **Verify Locally**:
-   Run the README generator script locally to ensure JSON syntax is valid:
+3. Verify the JSON and generated Markdown locally:
+
    ```bash
    python .github/scripts/readme-generate.py --json manifest.json --output README.md
    git diff README.md
    ```
 
-4. **Submit Pull Request**:
-   Commit `manifest.json` and push to GitHub. Open a Pull Request targeting `master`.
-   Once reviewed by software leadership and merged, the automated CI pipeline automatically propagates the new packet to `RoveComm_CPP`, `RoveComm_CSharp`, and all dependent robotics repositories!
+4. Open a pull request targeting `master`. Once merged, the pipeline regenerates `README.md` and triggers downstream `sync/rovecomm-*` PRs.
+
+---
+
+## 6. How to Onboard a New Language Repository (e.g., `RoveComm_CAN`)
+
+Copying `sync-rovecomm.yml` into a new repository is not enough on its own, because the Heroku webhook relay only dispatches to repositories explicitly listed in its `REPOS` environment variable.
+
+1. Add `RoveComm_Base` as a git submodule (typically at `manifest`):
+
+   ```bash
+   git submodule add https://github.com/MissouriMRDT/RoveComm_Base.git manifest
+   ```
+
+2. Copy `.github/workflows/sync-rovecomm.yml` from an existing implementation (such as `RoveComm_Arduino`), and update the submodule path and `--base` branch name to match the new repository.
+3. Ensure the repository can access `secrets.RC_PAT_TOKEN` (organization secret or repo secret).
+4. Register the new repository with the dispatcher: either ask a maintainer with access to the Heroku app (`rovecomm-sync-c13be8d177bc.herokuapp.com`) to append `MissouriMRDT/<new-repo>` to `REPOS`, or add a dispatch step/matrix directly in `RoveComm_Base/.github/workflows/readme-generate.yml`.
+
+---
+
+## 7. Handling Automated Sync PRs and Downstream Submodules
+
+### Reviewing and Merging Sync PRs
+
+- **Multiple open `sync/rovecomm-*` PRs**: Each `manifest.json` push opens a new PR. Review and merge only the newest PR, and close older superseded PRs without merging.
+- **`action_required` on `RoveComm_CPP` PRs**: `manifest.yml` force-pushes `** Automated - Manifest Update **` using `GITHUB_TOKEN` (`github-actions[bot]`) onto a PR opened by `RC_PAT_TOKEN`. GitHub may hold the resulting `synchronize` CI run in `action_required`. Open the Actions tab, approve and re-run the workflow on the latest commit, then approve and merge the PR.
+- **Reviewer team**: Ensure active software leads are members of `MissouriMRDT/rovecomm-review` so review requests reach current maintainers.
+
+### Updating RoveComm in Downstream Projects (`Autonomy_Software`)
+
+Downstream C++ projects such as `Autonomy_Software` consume `RoveComm_CPP` as a git submodule (at `external/rovecomm`) and build its committed `RoveCommManifest.h`.
+
+```bash
+git submodule update --remote -- external/rovecomm
+git add external/rovecomm
+git commit -m "Update external/rovecomm submodule"
+```
+
+Always build and run tests after bumping `external/rovecomm`, since `RoveComm_CPP` library changes (for example, packet struct or callback API updates) can require matching updates in downstream callers.
