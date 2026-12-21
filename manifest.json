@@ -39,46 +39,190 @@
     ],
     "headerLength": 6,
     "RovecommManifest": {
+        "Bridge1": {
+            "Ip": "192.168.2.111",
+            "Commands": {
+                "WatchdogMode": {
+                    "dataId": 1000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                },
+                "DiagnosticsMode": {
+                    "dataId": 1001,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                }
+            },
+            "Telemetry": {
+                "NodePing": {
+                    "dataId": 1100,
+                    "dataType": "UINT16_T",
+                    "dataCount": 5,
+                    "comments": "[Core, PMS, Drive, Arm, Science] (ping time ms)"
+                },
+                "DroppedPackets": {
+                    "dataId": 1101,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                },
+                "CANbusBandwidth": {
+                    "dataId": 1102,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Bandwidth] (0 - 100) -> (0% - 100%)"
+                },
+                "RXCount": {
+                    "dataId": 1103,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                },
+                "TXCount": {
+                    "dataId": 1104,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                }
+            },
+            "Error": {
+                "CANBusError": {
+                    "dataId": 1200,
+                    "dataType": "UINT16_T",
+                    "dataCount": 1,
+                    "comments": "[ErrorCode] (bitmasked error)"
+                }
+            },
+            "Enums": {
+                "CANbusErrorCode": {
+                    "TIMEOUT": 0,
+                    "NONE": 1,
+                    "NOT_INITIALIZED": 2,
+                    "NOT_READY": 3,
+                    "NOT_STARTED": 4,
+                    "NOT_SUPPORTED": 5,
+                    "PARAM": 6,
+                    "PENDING": 7,
+                    "RAM_ACCESS": 8,
+                    "FIFO_EMPTY": 9,
+                    "FIFO_FULL": 10
+                }
+            }
+        },
+        "Bridge2": {
+            "Ip": "192.168.2.112",
+            "Commands": {
+                "WatchdogMode": {
+                    "dataId": 2000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                },
+                "DiagnosticsMode": {
+                    "dataId": 2001,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                }
+            },
+            "Telemetry": {
+                "NodePing": {
+                    "dataId": 2100,
+                    "dataType": "UINT16_T",
+                    "dataCount": 5,
+                    "comments": "[Core, PMS, Drive, Arm, Science] (ping time ms)"
+                },
+                "DroppedPackets": {
+                    "dataId": 2101,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                },
+                "CANbusBandwidth": {
+                    "dataId": 2102,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Bandwidth] (0 - 100) -> (0% - 100%)"
+                },
+                "RXCount": {
+                    "dataId": 2103,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                },
+                "TXCount": {
+                    "dataId": 2104,
+                    "dataType": "UINT16_T",
+                    "dataCount": 6,
+                    "comments": "[Total, Core, PMS, Drive, Arm, Science]"
+                }
+            },
+            "Error": {
+                "CANBusError": {
+                    "dataId": 2200,
+                    "dataType": "UINT16_T",
+                    "dataCount": 1,
+                    "comments": "[ErrorCode] (bitmasked error)"
+                }
+            },
+            "Enums": {
+                "CANbusErrorCode": {
+                    "TIMEOUT": 0,
+                    "NONE": 1,
+                    "NOT_INITIALIZED": 2,
+                    "NOT_READY": 3,
+                    "NOT_STARTED": 4,
+                    "NOT_SUPPORTED": 5,
+                    "PARAM": 6,
+                    "PENDING": 7,
+                    "RAM_ACCESS": 8,
+                    "FIFO_EMPTY": 9,
+                    "FIFO_FULL": 10
+                }
+            }
+        },
         "Core": {
             "Ip": "192.168.2.110",
             "Commands": {
-                "DriveLeftRight": {
+                "WatchdogMode": {
                     "dataId": 3000,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 2,
-                    "comments": "[LeftSpeed, RightSpeed] (-1 - 1) -> (-100% - 100%)"
-                },
-                "DriveIndividual": {
-                    "dataId": 3001,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[LF, LM, LR, RF, RM, RR] (-1 - 1) -> (-100% - 100%)"
-                },
-                "WatchdogOverride": {
-                    "dataId": 3002,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Enabled]"
+                    "comments": "[0: Disabled, 1: Enabled]"
                 },
-                "LeftGimbal": {
+                "GimbalIncrement": {
+                    "dataId": 3001,
+                    "dataType": "INT8_T",
+                    "dataCount": 6,
+                    "comments": "[LeftPan, LeftTilt, RightPan, RightTilt, BackPan, BackTilt] (deg)"
+                },
+                "ActuationSpeed": {
+                    "dataId": 3002,
+                    "dataType": "INT16_T",
+                    "dataCount": 2,
+                    "comments": "[Mast, Winch] (-32768 - 32767) -> (-100% - 100%)"
+                },
+                "GripperServo": {
                     "dataId": 3003,
-                    "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Position] (0 - 255)"
                 },
-                "RightGimbal": {
+                "FanSpeed": {
                     "dataId": 3004,
-                    "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 3,
+                    "comments": "[Fan1, Fan2, Fan3] (0 - 255)"
                 },
-                "BackGimbal": {
+                "BackDisplayState": {
                     "dataId": 3005,
-                    "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[State] (Enum DisplayState)"
                 },
-                "LEDRGB": {
+                "BackRGB": {
                     "dataId": 3006,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
@@ -90,102 +234,280 @@
                     "dataCount": 256,
                     "comments": "[Color] (RGBA)"
                 },
-                "InternalRGB": {
+                "BackText": {
                     "dataId": 3008,
+                    "dataType": "CHAR",
+                    "dataCount": 256,
+                    "comments": "[Message] (null terminated string)"
+                },
+                "InternalMode": {
+                    "dataId": 3009,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Mode] (Enum InternalLEDMode)"
+                },
+                "InternalRGB": {
+                    "dataId": 3010,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
                     "comments": "[R, G, B] (brightness 0 - 255)"
                 },
                 "InternalImage": {
-                    "dataId": 3009,
+                    "dataId": 3011,
                     "dataType": "UINT32_T",
                     "dataCount": 256,
                     "comments": "[Color] (RGBA)"
-                },
-                "StateDisplay": {
-                    "dataId": 3010,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[State] (DisplayState)"
-                },
-                "Brightness": {
-                    "dataId": 3011,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Brightness] (0 - 255)"
-                },
-                "SetWatchdogMode": {
-                    "dataId": 3012,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Mode] (0: Teleop 1: Autonomy)"
-                },
-                "LEDText": {
-                    "dataId": 3013,
-                    "dataType": "CHAR",
-                    "dataCount": 256,
-                    "comments": "[Message] (null terminated string)"
                 }
             },
             "Telemetry": {
-                "MotorSpeeds": {
+                "Thermal": {
                     "dataId": 3100,
                     "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[FL, ML, BL, FR, MR, BR] (-1 - 1) -> (-100% - 100%)"
+                    "dataCount": 4,
+                    "comments": "[FanSpeed1, FanSpeed2, FanSpeed3, InternalTemperature] (rpm, rpm, rpm, C)"
                 },
-                "MotorCurrents": {
+                "ActuationMotorCurrent": {
                     "dataId": 3101,
                     "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[FL, ML, BL, FR, MR, BR] (A)"
+                    "dataCount": 2,
+                    "comments": "[Mast, Winch] (A, A)"
                 },
-                "VESCCurrents": {
+                "ActuationPosition": {
                     "dataId": 3102,
                     "dataType": "FLOAT_T",
+                    "dataCount": 2,
+                    "comments": "[Mast, Winch] (in, in)"
+                },
+                "ActuationLimitSwitch": {
+                    "dataId": 3103,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Mast+, Mast-, Winch+, Winch-] (bitmask triggered)"
+                },
+                "GimbalPosition": {
+                    "dataId": 3104,
+                    "dataType": "UINT16_T",
                     "dataCount": 6,
-                    "comments": "[FL, ML, BL, FR, MR, BR] (A battery side)"
+                    "comments": "[LeftPan, LeftTilt, RightPan, RightTilt, BackPan, BackTilt] (0 - 360)"
+                },
+                "SMoCoPing": {
+                    "dataId": 3105,
+                    "dataType": "UINT16_T",
+                    "dataCount": 2,
+                    "comments": "[Mast, Winch] (ping time ms)"
+                }
+            },
+            "Enums": {
+                "DisplayState": {
+                    "TELEOP": 0,
+                    "AUTONOMY": 1,
+                    "REACHED_GOAL": 2
+                },
+                "InternalLEDMode": {
+                    "OFF": 0,
+                    "STATIC": 1,
+                    "STROBE": 2,
+                    "RAINBOW": 3,
+                    "FADE": 4,
+                    "FLASH": 5
+                }
+            }
+        },
+        "PMS": {
+            "Ip": "192.168.2.102",
+            "Commands": {
+                "EStop": {
+                    "dataId": 4000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Power off all systems except network (PMS will stay on)"
+                },
+                "Suicide": {
+                    "dataId": 4001,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Power off all systems including network, cannot recover without physical reboot (PMS will stay on)"
+                },
+                "Reboot": {
+                    "dataId": 4002,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Cycle all systems including network off and back on (PMS will stay on)"
+                },
+                "EnableBus": {
+                    "dataId": 4003,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enable)"
+                },
+                "DisableBus": {
+                    "dataId": 4004,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask disable)"
+                },
+                "SetBus": {
+                    "dataId": 4005,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled)"
+                }
+            },
+            "Telemetry": {
+                "Current": {
+                    "dataId": 4100,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 6,
+                    "comments": "[Pack, Core, Networking, Motors, Aux, Cameras] (A, A, A, A, A, A)"
+                },
+                "Voltage": {
+                    "dataId": 4101,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 7,
+                    "comments": "[Pack, Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (V, V, V, V, V, V, V)"
+                },
+                "BusStatus": {
+                    "dataId": 4102,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled)"
+                }
+            },
+            "Error": {
+                "PackOvercurrent": {
+                    "dataId": 4200,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Higher current draw than the battery can support. Rover will Reboot automatically"
+                },
+                "CellUndervoltage": {
+                    "dataId": 4201,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask undervolt) Rover will EStop automatically"
+                },
+                "CellCritical": {
+                    "dataId": 4202,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask critical) Rover will Suicide automatically"
+                },
+                "AuxOvercurrent": {
+                    "dataId": 4203,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Aux system current draw too high. Rover will disable Aux bus automatically"
+                }
+            }
+        },
+        "Drive": {
+            "Ip": "192.168.2.104",
+            "Commands": {
+                "WatchdogMode": {
+                    "dataId": 6000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Teleop, 2: Autonomy]"
+                },
+                "SwerveDrive": {
+                    "dataId": 6001,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 3,
+                    "comments": "[VX, VY, VR] (-1 - 1) -> (-100% - 100%) VX: X-axis speed, VY: Y-axis speed, VR: CW/CCW speed"
+                }
+            },
+            "Telemetry": {
+                "GPSLatLonAlt": {
+                    "dataId": 6100,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 6,
+                    "comments": "[Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy] (deg, deg, m, m, m, deg)"
+                },
+                "CompassHeading": {
+                    "dataId": 6101,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Heading] (0 - 360)"
+                },
+                "SatelliteCount": {
+                    "dataId": 6102,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[Satellites]"
+                },
+                "WheelSpeed": {
+                    "dataId": 6103,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 4,
+                    "comments": "[FL, FR, BL, BR] (-1 - 1) -> (-100% - 100%)"
+                },
+                "WheelPosition": {
+                    "dataId": 6104,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 4,
+                    "comments": "[FL, FR, BL, BR] (deg, deg, deg, deg)"
+                },
+                "WheelTarget": {
+                    "dataId": 6105,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 4,
+                    "comments": "[FL, FR, BL, BR] (deg, deg, deg, deg)"
+                },
+                "LimitSwitch": {
+                    "dataId": 6106,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[FL, FR, BL, BR] (bitmask depressed)"
+                },
+                "MotorCurrent": {
+                    "dataId": 6107,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 8,
+                    "comments": "[FLW, FLT, FRW, FRT, BLW, BLT, BRW, BRT] (A, A, A, A, A, A, A, A)"
+                },
+                "VESCCurrent": {
+                    "dataId": 6108,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 8,
+                    "comments": "[FLW, FLT, FRW, FRT, BLW, BLT, BRW, BRT] (A, A, A, A, A, A, A, A)"
                 },
                 "IMUData": {
-                    "dataId": 3103,
+                    "dataId": 6109,
                     "dataType": "FLOAT_T",
                     "dataCount": 2,
                     "comments": "[Roll, Pitch] (deg)"
                 },
                 "AccelerometerData": {
-                    "dataId": 3104,
+                    "dataId": 6110,
                     "dataType": "FLOAT_T",
                     "dataCount": 3,
                     "comments": "[X, Y, Z] (m/s2)"
-                },
-                "Thermal": {
-                    "dataId": 3105,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 3,
-                    "comments": "[FanSpeed, BoardTemperature, OtherTemperature] (rpm, C, C)"
                 }
             },
             "Error": {
+                "GPSLockError": {
+                    "dataId": 6200,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": ""
+                },
                 "VESCFault": {
-                    "dataId": 3200,
+                    "dataId": 6201,
                     "dataType": "UINT8_T",
                     "dataCount": 2,
-                    "comments": "[MotorID, FaultCode]"
+                    "comments": "[MotorID, VESCFaultCode]"
                 }
             },
             "Enums": {
-                "Motors": {
-                    "FRONT_LEFT": 0,
-                    "MIDDLE_LEFT": 1,
-                    "BACK_LEFT": 2,
-                    "FRONT_RIGHT": 3,
-                    "MIDDLE_RIGHT": 4,
-                    "BACK_RIGHT": 5
-                },
-                "DisplayState": {
-                    "TELEOP": 0,
-                    "AUTONOMY": 1,
-                    "REACHED_GOAL": 2
+                "MotorID": {
+                    "FRONT_LEFT_WHEEL": 0,
+                    "FRONT_LEFT_TURN": 1,
+                    "FRONT_RIGHT_WHEEL": 2,
+                    "FRONT_RIGHT_TURN": 3,
+                    "BACK_LEFT_WHEEL": 4,
+                    "BACK_LEFT_TURN": 5,
+                    "BACK_RIGHT_WHEEL": 6,
+                    "BACK_RIGHT_TURN": 7
                 },
                 "VESCFaultCode": {
                     "NONE": 0,
@@ -219,149 +541,36 @@
                 }
             }
         },
-        "PMS": {
-            "Ip": "192.168.2.102",
-            "Commands": {
-                "EStop": {
-                    "dataId": 4000,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Power off all systems except network (PMS will stay on)"
-                },
-                "Suicide": {
-                    "dataId": 4001,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Power off all systems including network, cannot recover without physical reboot (PMS will stay on)"
-                },
-                "Reboot": {
-                    "dataId": 4002,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Cycle all systems including network off and back on (PMS will stay on)"
-                },
-                "EnableBus": {
-                    "dataId": 4003,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Motor, Core, Aux] (bitmask enable)"
-                },
-                "DisableBus": {
-                    "dataId": 4004,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Motor, Core, Aux] (bitmask disable)"
-                },
-                "SetBus": {
-                    "dataId": 4005,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Motor, Core, Aux] (bitmask enabled)"
-                }
-            },
-            "Telemetry": {
-                "CurrentAndVoltage": {
-                    "dataId": 4100,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 12,
-                    "comments": "[PackCurrent, AuxCurrent, LowCurrent, NetworkCurrent, RadioM2Current, RadioM9Current, Cell1Voltage, Cell2Voltage, Cell3Voltage, Cell4Voltage, Cell5Voltage, Cell6Voltage] (A, A, A, A, A, A, V, V, V, V, V, V)"
-                },
-                "BusStatus": {
-                    "dataId": 4101,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Motor, Core, Aux, RadioM2, RadioM9, Network] (bitmask enabled)"
-                }
-            },
-            "Error": {
-                "PackOvercurrent": {
-                    "dataId": 4200,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Higher current draw than the battery can support. Rover will Reboot automatically"
-                },
-                "CellUndervoltage": {
-                    "dataId": 4201,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[C1, C2, C3, C4, C5, C6] (bitmask undervolt) Rover will EStop automatically"
-                },
-                "CellCritical": {
-                    "dataId": 4202,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[C1, C2, C3, C4, C5, C6] (bitmask critical) Rover will Suicide automatically"
-                },
-                "AuxOvercurrent": {
-                    "dataId": 4203,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Aux system current draw too high. Rover will disable Aux bus automatically"
-                }
-            }
-        },
-        "Nav": {
-            "Ip": "192.168.2.104",
-            "Commands": {},
-            "Telemetry": {
-                "GPSLatLonAlt": {
-                    "dataId": 6100,
-                    "dataType": "DOUBLE_T",
-                    "dataCount": 8,
-                    "comments": "[Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy, FixType, IsDifferential] (deg, deg, m, m, m, deg, ublox_navpvt fix type http://docs.ros.org/en/noetic/api/ublox_msgs/html/msg/NavPVT.html, bool)"
-                },
-                "CompassData": {
-                    "dataId": 6102,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 1,
-                    "comments": "[Heading] (0 - 360)"
-                },
-                "SatelliteCountData": {
-                    "dataId": 6103,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Satellites]"
-                }
-            },
-            "Error": {
-                "GPSLockError": {
-                    "dataId": 6200,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": ""
-                }
-            }
-        },
         "SignalStack": {
             "Ip": "192.168.100.101",
             "Commands": {
-                "OpenLoop": {
+                "WatchdogMode": {
                     "dataId": 7000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                },
+                "StackSpeed": {
+                    "dataId": 7001,
                     "dataType": "INT16_T",
                     "dataCount": 1,
-                    "comments": "[Speed] (-1000 - 1000) -> (-100% - 100%)"
+                    "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "SetAngleTarget": {
-                    "dataId": 7001,
+                "StackTargetAngle": {
+                    "dataId": 7002,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "[Heading] (0 - 360)"
                 },
-                "SetGPSTarget": {
-                    "dataId": 7002,
-                    "dataType": "DOUBLE_T",
-                    "dataCount": 4,
-                    "comments": "[Rover Lat, Rover Lon, Basestation Lat, Basestation Lon] (-90 - 90, -180 - 180, -90 - 90, -180 - 180)"
-                },
-                "WatchdogOverride": {
+                "StackGPSTarget": {
                     "dataId": 7003,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Enabled]"
+                    "dataType": "FLOAT_T",
+                    "dataCount": 4,
+                    "comments": "[RoverLat, RoverLon, BasestationLat, BasestationLon] (-90 - 90, -180 - 180, -90 - 90, -180 - 180)"
                 }
             },
             "Telemetry": {
-                "CompassAngle": {
+                "CompassHeading": {
                     "dataId": 7100,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
@@ -372,256 +581,256 @@
         "Arm": {
             "Ip": "192.168.2.107",
             "Commands": {
-                "OpenLoop": {
+                "WatchdogMode": {
                     "dataId": 8000,
-                    "dataType": "INT16_T",
-                    "dataCount": 6,
-                    "comments": "[X, J2, J3, J4, J5, J6] (-32768 - 32767) -> (-100% - 100%)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
                 },
-                "TargetAngle": {
+                "JointSpeed": {
                     "dataId": 8001,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg)"
+                    "dataType": "INT16_T",
+                    "dataCount": 5,
+                    "comments": "[J1, J2, J3, J4, J5] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "TargetAngleIncrement": {
+                "GripperSpeed": {
                     "dataId": 8002,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg)"
-                },
-                "GripperOpenLoop": {
-                    "dataId": 8003,
                     "dataType": "INT16_T",
                     "dataCount": 1,
-                    "comments": "[Gripper] (-32768 - 32767) -> (-100% - 100%)"
+                    "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "IKPosition": {
+                "JointTarget": {
+                    "dataId": 8003,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 5,
+                    "comments": "[J1, J2, J3, J4, J5] (in, deg, deg, deg, deg)"
+                },
+                "JointTargetIncrement": {
                     "dataId": 8004,
                     "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[X, Y, Z, J4, J5, J6] (in, in, in, deg, deg, deg)"
+                    "dataCount": 5,
+                    "comments": "[J1, J2, J3, J4, J5] (in, deg, deg, deg, deg)"
                 },
-                "IKWristIncrement": {
+                "IKPosition": {
                     "dataId": 8005,
                     "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[X, Y, Z, J4, J5, J6] (in, in, in, deg, deg, deg)"
+                    "dataCount": 5,
+                    "comments": "[X, Y, Z, Pitch, Roll] (in, in, in, deg, deg)"
                 },
-                "IKWorldIncrement": {
+                "IKPositionIncrement": {
                     "dataId": 8006,
                     "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[TX, TY, TZ, RX, RY, RZ] (in, in, in, deg, deg, deg)"
+                    "dataCount": 5,
+                    "comments": "[X, Y, Z, Pitch, Roll] (in, in, in, deg, deg)"
                 },
                 "Laser": {
                     "dataId": 8007,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Enabled]"
+                    "comments": "[0: Disabled, 1: Enabled]"
                 },
                 "LinearServo": {
                     "dataId": 8008,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Position] (0 - 180)"
+                    "comments": "[Position] (0 - 255)"
                 },
                 "Cache": {
                     "dataId": 8009,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Position] (0 - 180)"
+                    "comments": "[Position] (0 - 255)"
                 },
-                "WatchdogOverride": {
+                "LimitSwitchOverride": {
                     "dataId": 8010,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Enabled]"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled)"
                 },
-                "LimitSwitchOverride": {
+                "SoftLimitOverride": {
                     "dataId": 8011,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask override enabled)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled)"
                 },
                 "ClosedLoopOverride": {
                     "dataId": 8012,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[X, J2, J3, J4, J5, J6] (bitmask override enabled)"
+                    "comments": "[J1, J2, J3, J4, J5] (bitmask override enabled)"
                 },
-                "CalibrateEncoder": {
+                "CalibrateJoint": {
                     "dataId": 8013,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[X, Roll] (bitmask start calibration)"
+                    "comments": "[J1, J5] (bitmask start calibration)"
                 },
-                "SoftLimitOverride": {
+                "GimbalIncrement": {
                     "dataId": 8014,
-                    "dataType": "UINT16_T",
-                    "dataCount": 1,
-                    "comments": "[X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask override enabled)"
-                },
-                "ArmGimbal1": {
-                    "dataId": 8015,
-                    "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
-                },
-                "ArmGimbal2": {
-                    "dataId": 8016,
-                    "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
-                },
-                "IKToolIncrement": {
-                    "dataId": 8017,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 6,
-                    "comments": "[TX, TY, TZ, RX, RY, RZ] (in, in, in, deg, deg, deg)"
+                    "dataType": "INT8_T",
+                    "dataCount": 4,
+                    "comments": "[Gimbal1Pan, Gimbal1Tilt, Gimbal2Pan, Gimbal2Tilt] (deg)"
                 }
             },
             "Telemetry": {
-                "Position": {
+                "JointPosition": {
                     "dataId": 8100,
                     "dataType": "FLOAT_T",
-                    "dataCount": 9,
-                    "comments": "[X, J2, J3, J4, J5, J6, GX, GY, GZ] (in, deg, deg, deg, deg, deg, in, in, in)"
+                    "dataCount": 6,
+                    "comments": "[J1, J2, J3, J4, J5, J4toGround] (in, deg, deg, deg, deg, deg)"
+                },
+                "JointTarget": {
+                    "dataId": 8101,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 5,
+                    "comments": "[J1, J2, J3, J4, J5] (in, deg, deg, deg, deg)"
                 },
                 "LimitSwitch": {
-                    "dataId": 8101,
-                    "dataType": "UINT16_T",
+                    "dataId": 8102,
+                    "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask depressed)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask depressed)"
                 },
                 "SoftLimit": {
-                    "dataId": 8102,
-                    "dataType": "UINT16_T",
-                    "dataCount": 1,
-                    "comments": "[X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask triggered)"
-                },
-                "SMOCOPing": {
                     "dataId": 8103,
-                    "dataType": "UINT16_T",
-                    "dataCount": 7,
-                    "comments": "[X, J2, J3, J4, J5, J6, G] (ping time ms)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask triggered)"
                 },
-                "Target": {
+                "SMoCoPing": {
                     "dataId": 8104,
-                    "dataType": "FLOAT_T",
+                    "dataType": "UINT16_T",
                     "dataCount": 6,
-                    "comments": "[X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg)"
+                    "comments": "[J1, J2, J3, J4, J5, Gripper] (ping time ms)"
                 }
             },
             "Error": {}
         },
-        "Auger": {
+        "Science": {
             "Ip": "192.168.2.108",
-             "Enums": {
-                "LEDSTATE": {
-                    "OFF": 0,
-                    "WHITE": 1,
-                    "UV": 2
-                }
-            },
             "Commands": {
-                "AugerAxis": {
+                "WatchdogMode": {
                     "dataId": 9000,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                },
+                "GantrySpeed": {
+                    "dataId": 9001,
+                    "dataType": "INT16_T",
+                    "dataCount": 2,
+                    "comments": "[ScienceGantry, AugerGantry] (-32768 - 32767) -> (-100% - 100%)"
+                },
+                "LimitSwitchOverride": {
+                    "dataId": 9002,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask override enabled)"
+                },
+                "CalibrateGantry": {
+                    "dataId": 9003,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[ScienceGantry, AugerGantry] (bitmask start calibration)"
+                },
+                "AugerSpeed": {
+                    "dataId": 9004,
                     "dataType": "INT16_T",
                     "dataCount": 1,
                     "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "LimitSwitchOverride": {
-                    "dataId": 9001,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[AugerAxis+, AugerAxis-] (bitmask override enabled)"
-                },
-                "CalibrateEncoder": {
-                    "dataId": 9002,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Request calibration of the AugerAxis encoder"
-                },
-                "Auger": {
-                    "dataId": 9003,
-                    "dataType": "INT16_T",
-                    "dataCount": 1,
-                    "comments": "[Speed] (-1000 - 1000) -> (-100% - 100%)"
-                },
-                "WatchdogOverride": {
-                    "dataId": 9004,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Enabled]"
-                },
-                "LED": {
+                "AutoFluorescenceLED": {
                     "dataId": 9005,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Enum (LEDSTATE)] (0-2)"
+                    "comments": "[State] (Enum AFLEDState)"
                 },
-                "SoilWashServo": {
+                "SoilDistributionServoPosition": {
                     "dataId": 9006,
-                    "dataType": "INT16_T",
-                    "dataCount": 1,
-                    "comments": "[Servo Position] (0 - 180)"
+                    "dataType": "UINT8_T",
+                    "dataCount": 2,
+                    "comments": "[Servo1, Servo2] (0 - 255)"
                 },
-                "ChemicalWashServo": {
+                "ChemicalWashServoPosition": {
                     "dataId": 9007,
-                    "dataType": "INT16_T",
+                    "dataType": "UINT8_T",
                     "dataCount": 2,
-                    "comments": "[Servo Position] (0 - 180)"
+                    "comments": "[Servo1, Servo2] (0 - 255)"
                 },
-                "AugerGimbal": {
+                "GimbalIncrement": {
                     "dataId": 9008,
-                    "dataType": "INT16_T",
+                    "dataType": "INT8_T",
                     "dataCount": 2,
-                    "comments": "[Pan, Tilt] (0 - 180)"
+                    "comments": "[Pan, Tilt] (deg)"
+                },
+                "UVVisAmplification": {
+                    "dataId": 9009,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: None, 1: Amp1, 2: Amp2, 3: Amp3]"
+                },
+                "UVVisLEDMode": {
+                    "dataId": 9010,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "[0: Disabled, 1: Enabled]"
+                },
+                "UVVisReadingRequest": {
+                    "dataId": 9011,
+                    "dataType": "UINT8_T",
+                    "dataCount": 0,
+                    "comments": "Request UV Vis reading of chemical absorbance"
                 }
             },
             "Telemetry": {
                 "Position": {
                     "dataId": 9100,
                     "dataType": "FLOAT_T",
-                    "dataCount": 1,
-                    "comments": "[AugerAxis] (in)"
+                    "dataCount": 2,
+                    "comments": "[ScienceGantry, AugerGantry] (in, in)"
                 },
                 "AugerSpeed": {
                     "dataId": 9101,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
-                    "comments": "[AugerSpeed] (rpm)"
+                    "comments": "[Speed] (rpm)"
                 },
                 "LimitSwitch": {
                     "dataId": 9102,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[AugerAxis+, AugerAxis-] (bitmask depressed)"
+                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask depressed)"
                 },
-                "Environmental": {
+                "SensorHubs": {
                     "dataId": 9103,
                     "dataType": "FLOAT_T",
                     "dataCount": 2,
                     "comments": "[Temperature, Humidity] (C, relative %)"
                 },
-                "AugerCurrent": {
+                "UVVisReading": {
                     "dataId": 9104,
-                    "dataType": "FLOAT_T",
-                    "dataCount": 1,
-                    "comments": "[AugerCurrent] (A)"
-                },
-                "SMOCOPing": {
-                    "dataId": 9105,
                     "dataType": "UINT16_T",
                     "dataCount": 1,
-                    "comments": "[AugerAxis] (ping time ms)"
+                    "comments": "[Absorption] (0 - 65535) -> (0% - 100%)"
                 },
-                "LEDStatus": {
-                    "dataId": 9106,
-                    "dataType": "INT32_T",
+                "AugerCurrent": {
+                    "dataId": 9105,
+                    "dataType": "FLOAT_T",
                     "dataCount": 1,
-                    "comments": "[LEDTimer] (ms)"
+                    "comments": "[Current] (A)"
+                },
+                "SMoCoPing": {
+                    "dataId": 9106,
+                    "dataType": "UINT16_T",
+                    "dataCount": 2,
+                    "comments": "[ScienceGantry, AugerGantry] (ping time ms)"
+                }
+            },
+            "Enums": {
+                "AFLEDState": {
+                    "OFF": 0,
+                    "WHITE": 1,
+                    "UV": 2
                 }
             }
         },
@@ -978,109 +1187,6 @@
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "[Camera] (id) Camera has errored and stopped streaming"
-                }
-            }
-        },
-        "AF": {
-            "Ip": "192.168.3.105",
-            "Commands": {
-                "InstrumentsAxis": {
-                    "dataId": 16000,
-                    "dataType": "INT16_T",
-                    "dataCount": 1,
-                    "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
-                },
-                "LimitSwitchOverride": {
-                    "dataId": 16001,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[InstrumentsAxis+, InstrumentsAxis-] (bitmask override enabled)"
-                },
-                "CalibrateEncoder": {
-                    "dataId": 16002,
-                    "dataType": "UINT8_T",
-                    "dataCount": 0,
-                    "comments": "Request calibration of the InstrumentsAxis encoder"
-                },
-                "WatchdogOverride": {
-                    "dataId": 16003,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Enabled]"
-                },
-                "Laser": {
-                    "dataId": 16004,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[Enabled]"
-                },
-                "RequestRamanReading": {
-                    "dataId": 16005,
-                    "dataType": "UINT32_T",
-                    "dataCount": 2,
-                    "comments": "[Integration Time, Sample Count] (ms, n)"
-                }
-            },
-            "Telemetry": {
-                "Position": {
-                    "dataId": 16100,
-                    "dataType": "UINT16_T",
-                    "dataCount": 2,
-                    "comments": "[InstrumentsAxis, TOF] (mm, mm)"
-                },
-                "LimitSwitch": {
-                    "dataId": 16101,
-                    "dataType": "UINT8_T",
-                    "dataCount": 1,
-                    "comments": "[InstrumentsAxis+, InstrumentsAxis-] (bitmask depressed)"
-                },
-                "RamanReading_Part1": {
-                    "dataId": 16102,
-                    "dataType": "UINT16_T",
-                    "dataCount": 512,
-                    "comments": "Raman CCD elements 0-511"
-                },
-                "RamanReading_Part2": {
-                    "dataId": 16103,
-                    "dataType": "UINT16_T",
-                    "dataCount": 512,
-                    "comments": "Raman CCD elements 512-1023"
-                },
-                "RamanReading_Part3": {
-                    "dataId": 16104,
-                    "dataType": "UINT16_T",
-                    "dataCount": 512,
-                    "comments": "Raman CCD elements 1024-1535"
-                },
-                "RamanReading_Part4": {
-                    "dataId": 16105,
-                    "dataType": "UINT16_T",
-                    "dataCount": 512,
-                    "comments": "Raman CCD elements 1536-2047"
-                },
-                "RamanReading_Part5": {
-                    "dataId": 16106,
-                    "dataType": "UINT16_T",
-                    "dataCount": 512,
-                    "comments": "Raman CCD elements 2048-2559"
-                },
-                "SMOCOPing": {
-                    "dataId": 16107,
-                    "dataType": "UINT16_T",
-                    "dataCount": 1,
-                    "comments": "[InstrumentsAxis] (ping time ms)"
-                }
-            }
-        },
-        "DroneGPS": {
-            "Ip": "192.168.100.102",
-            "Commands": {},
-            "Telemetry": {
-                "DronePose": {
-                    "dataId": 17100,
-                    "dataType": "DOUBLE_T",
-                    "dataCount": 9,
-                    "comments": "[Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy, FixType, Heading, Satellites] (deg, deg, m, m, m, deg, Ardupilot GPS fix type https://mavlink.io/en/messages/common.html#GPS_FIX_TYPE, 0 - 360, Satellite number)"
                 }
             }
         },
