@@ -58,13 +58,13 @@
             "Telemetry": {
                 "NodePing": {
                     "dataId": 1100,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT8_T",
                     "dataCount": 5,
                     "comments": "[Core, PMS, Drive, Arm, Science] (ping time ms)"
                 },
                 "DroppedPackets": {
                     "dataId": 1101,
-                    "dataType": "UINT32_T",
+                    "dataType": "UINT16_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 },
@@ -413,13 +413,19 @@
                     "dataId": 6000,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[0: Disabled, 1: Teleop, 2: Autonomy]"
+                    "comments": "[0: Disabled, 1: Teleop (1000 ms), 2: Autonomy (500 ms)]"
                 },
                 "SwerveDrive": {
                     "dataId": 6001,
                     "dataType": "FLOAT_T",
                     "dataCount": 3,
                     "comments": "[VX, VY, VR] (-1 - 1) -> (-100% - 100%) VX+/-: right/left speed, VY+/-: forward/backward speed, VR+/-: CW/CCW speed"
+                },
+                "TankDrive": {
+                    "dataId": 6002,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 2,
+                    "comments": "[LeftSpeed, RightSpeed] (-1 - 1) -> (-100% - 100%)"
                 }
             },
             "Telemetry": {
