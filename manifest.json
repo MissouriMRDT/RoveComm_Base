@@ -409,11 +409,11 @@
         "Drive": {
             "Ip": "192.168.2.104",
             "Commands": {
-                "WatchdogMode": {
+                "WatchdogTimeout": {
                     "dataId": 6000,
-                    "dataType": "UINT8_T",
+                    "dataType": "UINT16_T",
                     "dataCount": 1,
-                    "comments": "[0: Disabled, 1: Teleop (1000 ms), 2: Autonomy (500 ms)]"
+                    "comments": "[Timeout] (ms) (0: Disabled)"
                 },
                 "SwerveDrive": {
                     "dataId": 6001,
