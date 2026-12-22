@@ -64,7 +64,7 @@
                 },
                 "DroppedPackets": {
                     "dataId": 1101,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 },
@@ -76,13 +76,13 @@
                 },
                 "RXCount": {
                     "dataId": 1103,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 },
                 "TXCount": {
                     "dataId": 1104,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 }
@@ -136,7 +136,7 @@
                 },
                 "DroppedPackets": {
                     "dataId": 2101,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 },
@@ -148,13 +148,13 @@
                 },
                 "RXCount": {
                     "dataId": 2103,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 },
                 "TXCount": {
                     "dataId": 2104,
-                    "dataType": "UINT16_T",
+                    "dataType": "UINT32_T",
                     "dataCount": 6,
                     "comments": "[Total, Core, PMS, Drive, Arm, Science]"
                 }
