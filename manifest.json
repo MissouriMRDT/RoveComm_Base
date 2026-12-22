@@ -88,11 +88,11 @@
                 }
             },
             "Error": {
-                "CANBusError": {
+                "CANbusError": {
                     "dataId": 1200,
                     "dataType": "UINT16_T",
                     "dataCount": 1,
-                    "comments": "[ErrorCode] (bitmasked error)"
+                    "comments": "[ErrorCode] (bitmasked error, LSB -> MSB)"
                 }
             },
             "Enums": {
@@ -160,17 +160,17 @@
                 }
             },
             "Error": {
-                "CANBusError": {
+                "CANbusError": {
                     "dataId": 2200,
                     "dataType": "UINT16_T",
                     "dataCount": 1,
-                    "comments": "[ErrorCode] (bitmasked error)"
+                    "comments": "[ErrorCode] (bitmasked error, LSB -> MSB)"
                 }
             },
             "Enums": {
                 "CANbusErrorCode": {
-                    "TIMEOUT": 0,
-                    "NONE": 1,
+                    "NONE": 0,
+                    "TIMEOUT": 1,
                     "NOT_INITIALIZED": 2,
                     "NOT_READY": 3,
                     "NOT_STARTED": 4,
@@ -198,62 +198,68 @@
                     "dataCount": 6,
                     "comments": "[LeftPan, LeftTilt, RightPan, RightTilt, BackPan, BackTilt] (deg)"
                 },
-                "ActuationSpeed": {
+                "MastSpeed": {
                     "dataId": 3002,
                     "dataType": "INT16_T",
-                    "dataCount": 2,
-                    "comments": "[Mast, Winch] (-32768 - 32767) -> (-100% - 100%)"
+                    "dataCount": 1,
+                    "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
+                },
+                "WinchSpeed": {
+                    "dataId": 3003,
+                    "dataType": "INT16_T",
+                    "dataCount": 1,
+                    "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
                 "GripperServo": {
-                    "dataId": 3003,
+                    "dataId": 3004,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "[Position] (0 - 255)"
                 },
                 "FanSpeed": {
-                    "dataId": 3004,
+                    "dataId": 3005,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
                     "comments": "[Fan1, Fan2, Fan3] (0 - 255)"
                 },
                 "BackDisplayState": {
-                    "dataId": 3005,
+                    "dataId": 3006,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "[State] (Enum DisplayState)"
                 },
                 "BackRGB": {
-                    "dataId": 3006,
+                    "dataId": 3007,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
                     "comments": "[R, G, B] (brightness 0 - 255)"
                 },
                 "BackImage": {
-                    "dataId": 3007,
+                    "dataId": 3008,
                     "dataType": "UINT32_T",
                     "dataCount": 256,
                     "comments": "[Color] (RGBA)"
                 },
                 "BackText": {
-                    "dataId": 3008,
+                    "dataId": 3009,
                     "dataType": "CHAR",
                     "dataCount": 256,
                     "comments": "[Message] (null terminated string)"
                 },
                 "InternalMode": {
-                    "dataId": 3009,
+                    "dataId": 3010,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "[Mode] (Enum InternalLEDMode)"
                 },
                 "InternalRGB": {
-                    "dataId": 3010,
+                    "dataId": 3011,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
                     "comments": "[R, G, B] (brightness 0 - 255)"
                 },
                 "InternalImage": {
-                    "dataId": 3011,
+                    "dataId": 3012,
                     "dataType": "UINT32_T",
                     "dataCount": 256,
                     "comments": "[Color] (RGBA)"
@@ -282,7 +288,7 @@
                     "dataId": 3103,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Mast+, Mast-, Winch+, Winch-] (bitmask triggered)"
+                    "comments": "[Mast+, Mast-, Winch+, Winch-] (bitmask triggered, LSB -> MSB)"
                 },
                 "GimbalPosition": {
                     "dataId": 3104,
@@ -338,19 +344,19 @@
                     "dataId": 4003,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enable)"
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enable, LSB -> MSB)"
                 },
                 "DisableBus": {
                     "dataId": 4004,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask disable)"
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask disable, LSB -> MSB)"
                 },
                 "SetBus": {
                     "dataId": 4005,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled)"
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled, LSB -> MSB)"
                 }
             },
             "Telemetry": {
@@ -370,7 +376,7 @@
                     "dataId": 4102,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled)"
+                    "comments": "[Core, Networking, Motors, Aux, Cameras] (bitmask enabled, LSB -> MSB)"
                 }
             },
             "Error": {
@@ -384,13 +390,13 @@
                     "dataId": 4201,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask undervolt) Rover will EStop automatically"
+                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask undervolt, LSB -> MSB) Rover will EStop automatically"
                 },
                 "CellCritical": {
                     "dataId": 4202,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask critical) Rover will Suicide automatically"
+                    "comments": "[Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask critical, LSB -> MSB) Rover will Suicide automatically"
                 },
                 "AuxOvercurrent": {
                     "dataId": 4203,
@@ -413,13 +419,13 @@
                     "dataId": 6001,
                     "dataType": "FLOAT_T",
                     "dataCount": 3,
-                    "comments": "[VX, VY, VR] (-1 - 1) -> (-100% - 100%) VX: X-axis speed, VY: Y-axis speed, VR: CW/CCW speed"
+                    "comments": "[VX, VY, VR] (-1 - 1) -> (-100% - 100%) VX+/-: right/left speed, VY+/-: forward/backward speed, VR+/-: CW/CCW speed"
                 }
             },
             "Telemetry": {
                 "GPSLatLonAlt": {
                     "dataId": 6100,
-                    "dataType": "FLOAT_T",
+                    "dataType": "DOUBLE_T",
                     "dataCount": 6,
                     "comments": "[Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy] (deg, deg, m, m, m, deg)"
                 },
@@ -457,7 +463,7 @@
                     "dataId": 6106,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[FL, FR, BL, BR] (bitmask depressed)"
+                    "comments": "[FL, FR, BL, BR] (bitmask depressed, LSB -> MSB)"
                 },
                 "MotorCurrent": {
                     "dataId": 6107,
@@ -645,25 +651,25 @@
                     "dataId": 8010,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled, LSB -> MSB)"
                 },
                 "SoftLimitOverride": {
                     "dataId": 8011,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled, LSB -> MSB)"
                 },
                 "ClosedLoopOverride": {
                     "dataId": 8012,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1, J2, J3, J4, J5] (bitmask override enabled)"
+                    "comments": "[J1, J2, J3, J4, J5] (bitmask override enabled, LSB -> MSB)"
                 },
                 "CalibrateJoint": {
                     "dataId": 8013,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1, J5] (bitmask start calibration)"
+                    "comments": "[J1, J5] (bitmask start calibration, LSB -> MSB)"
                 },
                 "GimbalIncrement": {
                     "dataId": 8014,
@@ -689,13 +695,13 @@
                     "dataId": 8102,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask depressed)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask depressed, LSB -> MSB)"
                 },
                 "SoftLimit": {
                     "dataId": 8103,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask triggered)"
+                    "comments": "[J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask triggered, LSB -> MSB)"
                 },
                 "SMoCoPing": {
                     "dataId": 8104,
@@ -725,13 +731,13 @@
                     "dataId": 9002,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask override enabled)"
+                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask override enabled, LSB -> MSB)"
                 },
                 "CalibrateGantry": {
                     "dataId": 9003,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[ScienceGantry, AugerGantry] (bitmask start calibration)"
+                    "comments": "[ScienceGantry, AugerGantry] (bitmask start calibration, LSB -> MSB)"
                 },
                 "AugerSpeed": {
                     "dataId": 9004,
@@ -799,7 +805,7 @@
                     "dataId": 9102,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
-                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask depressed)"
+                    "comments": "[ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask depressed, LSB -> MSB)"
                 },
                 "SensorHubs": {
                     "dataId": 9103,
