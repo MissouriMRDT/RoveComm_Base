@@ -632,82 +632,88 @@
                     "dataId": 11000,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
+                    "comments": "Boot Autonomy binary"
+                },
+                "EnableAutonomy": {
+                    "dataId": 11001,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
                     "comments": "Start Autonomy_Software"
                 },
                 "DisableAutonomy": {
-                    "dataId": 11001,
+                    "dataId": 11002,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "Return Autonomy_Software to Idle state"
                 },
                 "AddPositionLeg": {
-                    "dataId": 11002,
+                    "dataId": 11003,
                     "dataType": "DOUBLE_T",
                     "dataCount": 3,
                     "comments": "[Lat, Lon, AUTONOMYWAYPOINTTYPES]"
                 },
                 "AddMarkerLeg": {
-                    "dataId": 11003,
+                    "dataId": 11004,
                     "dataType": "DOUBLE_T",
                     "dataCount": 4,
                     "comments": "[Lat, Lon, AUTONOMYWAYPOINTTYPES, MarkerRadius (meters)]"
                 },
                 "AddObjectLeg": {
-                    "dataId": 11004,
+                    "dataId": 11005,
                     "dataType": "DOUBLE_T",
                     "dataCount": 4,
                     "comments": "[Lat, Lon, AUTONOMYWAYPOINTTYPES, ObjectRadius (meters)]"
                 },
                 "ClearWaypoints": {
-                    "dataId": 11005,
+                    "dataId": 11006,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "Clear queued positions, markers, and objects waypoints."
                 },
                 "SetMaxSpeed": {
-                    "dataId": 11006,
+                    "dataId": 11007,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "A multiplier from 0.0 to 1.0 that will scale the max power effort of Autonomy."
                 },
                 "SetMinTravScore": {
-                    "dataId": 11007,
+                    "dataId": 11008,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "A multiplier from 0.0 to 1.0 that will filter points from the traversability map. Higher values will result in more conservative pathing."
                 },
                 "SetBetaBias": {
-                    "dataId": 11008,
+                    "dataId": 11009,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "A multiplier from 0.0 to 1.0 that will bias the pathing algorithm towards shorter paths (lower values) or safer paths (higher values)."
                 },
                 "SetLoggingLevels": {
-                    "dataId": 11009,
+                    "dataId": 11010,
                     "dataType": "UINT8_T",
                     "dataCount": 3,
                     "comments": "[Enum (AUTONOMYLOG), Enum (AUTONOMYLOG), Enum (AUTONOMYLOG)] {Console, File, RoveComm}"
                 },
                 "AddObstacle": {
-                    "dataId": 11010,
+                    "dataId": 11011,
                     "dataType": "DOUBLE_T",
                     "dataCount": 3,
                     "comments": "[Lat, Lon, ObstacleRadius (meters)]"
                 },
                 "ClearObstacles": {
-                    "dataId": 11011,
+                    "dataId": 11012,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
                     "comments": "Clear queued permanent obstacles."
                 },
                 "DriveClawAxis": {
-                    "dataId": 11012,
+                    "dataId": 11013,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "[Motor Power] (-1.0 - 1.0)"
                 },
                 "DriveClawEndEffector": {
-                    "dataId": 11013,
+                    "dataId": 11014,
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "[Motor Power] (-1.0 - 1.0)"
