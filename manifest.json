@@ -97,8 +97,8 @@
             },
             "Enums": {
                 "CANbusErrorCode": {
-                    "TIMEOUT": 0,
-                    "NONE": 1,
+                    "NONE": 0,
+                    "TIMEOUT": 1,
                     "NOT_INITIALIZED": 2,
                     "NOT_READY": 3,
                     "NOT_STARTED": 4,
