@@ -488,6 +488,12 @@
                     "dataType": "FLOAT_T",
                     "dataCount": 3,
                     "comments": "[X, Y, Z] (m/s2)"
+                },
+                "GPSVelocity": {
+                    "dataId": 6111,
+                    "dataType": "FLOAT_T",
+                    "dataCount": 1,
+                    "comments": "[Speed] (m/s)"
                 }
             },
             "Error": {
