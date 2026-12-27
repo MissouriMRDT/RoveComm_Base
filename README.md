@@ -23,6 +23,92 @@ sending and parsing RoveComm packets. These are the current implementations of R
 
 # RoveComm Manifest
 
+## Bridge1 Board
+
+**IP**: 192.168.2.111
+
+### Commands
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **WatchdogMode** | 1000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **DiagnosticsMode** | 1001 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+
+### Telemetry
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **NodePing** | 1100 | `UINT8_T` | 5 | [Core, PMS, Drive, Arm, Science] (ping time ms) |
+| **DroppedPackets** | 1101 | `UINT16_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+| **CANbusBandwidth** | 1102 | `FLOAT_T` | 1 | [Bandwidth] (0 - 100) -> (0% - 100%) |
+| **RXCount** | 1103 | `UINT32_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+| **TXCount** | 1104 | `UINT32_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+
+### Errors
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **CANbusError** | 1200 | `UINT16_T` | 1 | [ErrorCode] (bitmasked error, LSB -> MSB) |
+
+### Enums
+
+**CANbusErrorCode**
+```
+0: NONE
+1: TIMEOUT
+2: NOT_INITIALIZED
+3: NOT_READY
+4: NOT_STARTED
+5: NOT_SUPPORTED
+6: PARAM
+7: PENDING
+8: RAM_ACCESS
+9: FIFO_EMPTY
+10: FIFO_FULL
+```
+## Bridge2 Board
+
+**IP**: 192.168.2.112
+
+### Commands
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **WatchdogMode** | 2000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **DiagnosticsMode** | 2001 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+
+### Telemetry
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **NodePing** | 2100 | `UINT16_T` | 5 | [Core, PMS, Drive, Arm, Science] (ping time ms) |
+| **DroppedPackets** | 2101 | `UINT32_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+| **CANbusBandwidth** | 2102 | `FLOAT_T` | 1 | [Bandwidth] (0 - 100) -> (0% - 100%) |
+| **RXCount** | 2103 | `UINT32_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+| **TXCount** | 2104 | `UINT32_T` | 6 | [Total, Core, PMS, Drive, Arm, Science] |
+
+### Errors
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **CANbusError** | 2200 | `UINT16_T` | 1 | [ErrorCode] (bitmasked error, LSB -> MSB) |
+
+### Enums
+
+**CANbusErrorCode**
+```
+0: NONE
+1: TIMEOUT
+2: NOT_INITIALIZED
+3: NOT_READY
+4: NOT_STARTED
+5: NOT_SUPPORTED
+6: PARAM
+7: PENDING
+8: RAM_ACCESS
+9: FIFO_EMPTY
+10: FIFO_FULL
+```
 ## Core Board
 
 **IP**: 192.168.2.110
@@ -31,54 +117,128 @@ sending and parsing RoveComm packets. These are the current implementations of R
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **DriveLeftRight** | 3000 | `FLOAT_T` | 2 | [LeftSpeed, RightSpeed] (-1 - 1) -> (-100% - 100%) |
-| **DriveIndividual** | 3001 | `FLOAT_T` | 6 | [LF, LM, LR, RF, RM, RR] (-1 - 1) -> (-100% - 100%) |
-| **WatchdogOverride** | 3002 | `UINT8_T` | 1 | [Enabled] |
-| **LeftGimbal** | 3003 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
-| **RightGimbal** | 3004 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
-| **BackGimbal** | 3005 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
-| **LEDRGB** | 3006 | `UINT8_T` | 3 | [R, G, B] (brightness 0 - 255) |
-| **BackImage** | 3007 | `UINT32_T` | 256 | [Color] (RGBA) |
-| **InternalRGB** | 3008 | `UINT8_T` | 3 | [R, G, B] (brightness 0 - 255) |
-| **InternalImage** | 3009 | `UINT32_T` | 256 | [Color] (RGBA) |
-| **StateDisplay** | 3010 | `UINT8_T` | 1 | [State] (DisplayState) |
-| **Brightness** | 3011 | `UINT8_T` | 1 | [Brightness] (0 - 255) |
-| **SetWatchdogMode** | 3012 | `UINT8_T` | 1 | [Mode] (0: Teleop 1: Autonomy) |
-| **LEDText** | 3013 | `CHAR` | 256 | [Message] (null terminated string) |
+| **WatchdogMode** | 3000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **GimbalIncrement** | 3001 | `INT8_T` | 6 | [LeftPan, LeftTilt, RightPan, RightTilt, BackPan, BackTilt] (deg) |
+| **MastSpeed** | 3002 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **WinchSpeed** | 3003 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **GripperServo** | 3004 | `UINT8_T` | 1 | [Position] (0 - 255) |
+| **FanSpeed** | 3005 | `UINT8_T` | 3 | [Fan1, Fan2, Fan3] (0 - 255) |
+| **BackDisplayState** | 3006 | `UINT8_T` | 1 | [State] (Enum DisplayState) |
+| **BackRGB** | 3007 | `UINT8_T` | 3 | [R, G, B] (brightness 0 - 255) |
+| **BackImage** | 3008 | `UINT32_T` | 256 | [Color] (RGBA) |
+| **BackText** | 3009 | `CHAR` | 256 | [Message] (null terminated string) |
+| **InternalMode** | 3010 | `UINT8_T` | 1 | [Mode] (Enum InternalLEDMode) |
+| **InternalRGB** | 3011 | `UINT8_T` | 3 | [R, G, B] (brightness 0 - 255) |
+| **InternalImage** | 3012 | `UINT32_T` | 256 | [Color] (RGBA) |
 
 ### Telemetry
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **MotorSpeeds** | 3100 | `FLOAT_T` | 6 | [FL, ML, BL, FR, MR, BR] (-1 - 1) -> (-100% - 100%) |
-| **MotorCurrents** | 3101 | `FLOAT_T` | 6 | [FL, ML, BL, FR, MR, BR] (A) |
-| **VESCCurrents** | 3102 | `FLOAT_T` | 6 | [FL, ML, BL, FR, MR, BR] (A battery side) |
-| **IMUData** | 3103 | `FLOAT_T` | 2 | [Roll, Pitch] (deg) |
-| **AccelerometerData** | 3104 | `FLOAT_T` | 3 | [X, Y, Z] (m/s2) |
-| **Thermal** | 3105 | `FLOAT_T` | 3 | [FanSpeed, BoardTemperature, OtherTemperature] (rpm, C, C) |
-
-### Errors
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **VESCFault** | 3200 | `UINT8_T` | 2 | [MotorID, FaultCode] |
+| **Thermal** | 3100 | `FLOAT_T` | 4 | [FanSpeed1, FanSpeed2, FanSpeed3, InternalTemperature] (rpm, rpm, rpm, C) |
+| **ActuationMotorCurrent** | 3101 | `FLOAT_T` | 2 | [Mast, Winch] (A, A) |
+| **ActuationPosition** | 3102 | `FLOAT_T` | 2 | [Mast, Winch] (in, in) |
+| **ActuationLimitSwitch** | 3103 | `UINT8_T` | 1 | [Mast+, Mast-, Winch+, Winch-] (bitmask triggered, LSB -> MSB) |
+| **GimbalPosition** | 3104 | `UINT16_T` | 6 | [LeftPan, LeftTilt, RightPan, RightTilt, BackPan, BackTilt] (0 - 360) |
+| **SMoCoPing** | 3105 | `UINT16_T` | 2 | [Mast, Winch] (ping time ms) |
 
 ### Enums
 
-**Motors**
-```
-0: FRONT_LEFT
-1: MIDDLE_LEFT
-2: BACK_LEFT
-3: FRONT_RIGHT
-4: MIDDLE_RIGHT
-5: BACK_RIGHT
-```
 **DisplayState**
 ```
 0: TELEOP
 1: AUTONOMY
 2: REACHED_GOAL
+```
+**InternalLEDMode**
+```
+0: OFF
+1: STATIC
+2: STROBE
+3: RAINBOW
+4: FADE
+5: FLASH
+```
+## PMS Board
+
+**IP**: 192.168.2.102
+
+### Commands
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **EStop** | 4000 | `UINT8_T` | 0 | Power off all systems except network (PMS will stay on) |
+| **Suicide** | 4001 | `UINT8_T` | 0 | Power off all systems including network, cannot recover without physical reboot (PMS will stay on) |
+| **Reboot** | 4002 | `UINT8_T` | 0 | Cycle all systems including network off and back on (PMS will stay on) |
+| **EnableBus** | 4003 | `UINT8_T` | 1 | [Core, Networking, Motors, Aux, Cameras] (bitmask enable, LSB -> MSB) |
+| **DisableBus** | 4004 | `UINT8_T` | 1 | [Core, Networking, Motors, Aux, Cameras] (bitmask disable, LSB -> MSB) |
+| **SetBus** | 4005 | `UINT8_T` | 1 | [Core, Networking, Motors, Aux, Cameras] (bitmask enabled, LSB -> MSB) |
+
+### Telemetry
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **Current** | 4100 | `FLOAT_T` | 6 | [Pack, Core, Networking, Motors, Aux, Cameras] (A, A, A, A, A, A) |
+| **Voltage** | 4101 | `FLOAT_T` | 7 | [Pack, Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (V, V, V, V, V, V, V) |
+| **BusStatus** | 4102 | `UINT8_T` | 1 | [Core, Networking, Motors, Aux, Cameras] (bitmask enabled, LSB -> MSB) |
+
+### Errors
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **PackOvercurrent** | 4200 | `UINT8_T` | 0 | Higher current draw than the battery can support. Rover will Reboot automatically |
+| **CellUndervoltage** | 4201 | `UINT8_T` | 1 | [Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask undervolt, LSB -> MSB) Rover will EStop automatically |
+| **CellCritical** | 4202 | `UINT8_T` | 1 | [Cell1, Cell2, Cell3, Cell4, Cell5, Cell6] (bitmask critical, LSB -> MSB) Rover will Suicide automatically |
+| **AuxOvercurrent** | 4203 | `UINT8_T` | 0 | Aux system current draw too high. Rover will disable Aux bus automatically |
+
+## Drive Board
+
+**IP**: 192.168.2.104
+
+### Commands
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **WatchdogTimeout** | 6000 | `UINT16_T` | 1 | [Timeout] (ms) (0: Disabled) |
+| **SwerveDrive** | 6001 | `FLOAT_T` | 3 | [VX, VY, VR] (-1 - 1) -> (-100% - 100%) VX+/-: right/left speed, VY+/-: forward/backward speed, VR+/-: CW/CCW speed |
+| **TankDrive** | 6002 | `FLOAT_T` | 2 | [LeftSpeed, RightSpeed] (-1 - 1) -> (-100% - 100%) |
+
+### Telemetry
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **GPSLatLonAlt** | 6100 | `DOUBLE_T` | 6 | [Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy] (deg, deg, m, m, m, deg) |
+| **CompassHeading** | 6101 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
+| **SatelliteCount** | 6102 | `UINT8_T` | 1 | [Satellites] |
+| **WheelSpeed** | 6103 | `FLOAT_T` | 4 | [FL, FR, BL, BR] (-1 - 1) -> (-100% - 100%) |
+| **WheelPosition** | 6104 | `FLOAT_T` | 4 | [FL, FR, BL, BR] (deg, deg, deg, deg) |
+| **WheelTarget** | 6105 | `FLOAT_T` | 4 | [FL, FR, BL, BR] (deg, deg, deg, deg) |
+| **LimitSwitch** | 6106 | `UINT8_T` | 1 | [FL, FR, BL, BR] (bitmask depressed, LSB -> MSB) |
+| **MotorCurrent** | 6107 | `FLOAT_T` | 8 | [FLW, FLT, FRW, FRT, BLW, BLT, BRW, BRT] (A, A, A, A, A, A, A, A) |
+| **VESCCurrent** | 6108 | `FLOAT_T` | 8 | [FLW, FLT, FRW, FRT, BLW, BLT, BRW, BRT] (A, A, A, A, A, A, A, A) |
+| **IMUData** | 6109 | `FLOAT_T` | 2 | [Roll, Pitch] (deg) |
+| **AccelerometerData** | 6110 | `FLOAT_T` | 3 | [X, Y, Z] (m/s2) |
+| **GPSVelocity** | 6111 | `FLOAT_T` | 1 | [Speed] (m/s) |
+
+### Errors
+
+| name | dataId | type | count | description |
+| :--- | ------ | ---- | ----- | ----------- |
+| **GPSLockError** | 6200 | `UINT8_T` | 0 |  |
+| **VESCFault** | 6201 | `UINT8_T` | 2 | [MotorID, VESCFaultCode] |
+
+### Enums
+
+**MotorID**
+```
+0: FRONT_LEFT_WHEEL
+1: FRONT_LEFT_TURN
+2: FRONT_RIGHT_WHEEL
+3: FRONT_RIGHT_TURN
+4: BACK_LEFT_WHEEL
+5: BACK_LEFT_TURN
+6: BACK_RIGHT_WHEEL
+7: BACK_RIGHT_TURN
 ```
 **VESCFaultCode**
 ```
@@ -111,55 +271,6 @@ sending and parsing RoveComm packets. These are the current implementations of R
 26: ENCODER_MAGNET_TOO_STRONG
 27: PHASE_FILTER
 ```
-## PMS Board
-
-**IP**: 192.168.2.102
-
-### Commands
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **EStop** | 4000 | `UINT8_T` | 0 | Power off all systems except network (PMS will stay on) |
-| **Suicide** | 4001 | `UINT8_T` | 0 | Power off all systems including network, cannot recover without physical reboot (PMS will stay on) |
-| **Reboot** | 4002 | `UINT8_T` | 0 | Cycle all systems including network off and back on (PMS will stay on) |
-| **EnableBus** | 4003 | `UINT8_T` | 1 | [Motor, Core, Aux] (bitmask enable) |
-| **DisableBus** | 4004 | `UINT8_T` | 1 | [Motor, Core, Aux] (bitmask disable) |
-| **SetBus** | 4005 | `UINT8_T` | 1 | [Motor, Core, Aux] (bitmask enabled) |
-
-### Telemetry
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **CurrentAndVoltage** | 4100 | `FLOAT_T` | 12 | [PackCurrent, AuxCurrent, LowCurrent, NetworkCurrent, RadioM2Current, RadioM9Current, Cell1Voltage, Cell2Voltage, Cell3Voltage, Cell4Voltage, Cell5Voltage, Cell6Voltage] (A, A, A, A, A, A, V, V, V, V, V, V) |
-| **BusStatus** | 4101 | `UINT8_T` | 1 | [Motor, Core, Aux, RadioM2, RadioM9, Network] (bitmask enabled) |
-
-### Errors
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **PackOvercurrent** | 4200 | `UINT8_T` | 0 | Higher current draw than the battery can support. Rover will Reboot automatically |
-| **CellUndervoltage** | 4201 | `UINT8_T` | 1 | [C1, C2, C3, C4, C5, C6] (bitmask undervolt) Rover will EStop automatically |
-| **CellCritical** | 4202 | `UINT8_T` | 1 | [C1, C2, C3, C4, C5, C6] (bitmask critical) Rover will Suicide automatically |
-| **AuxOvercurrent** | 4203 | `UINT8_T` | 0 | Aux system current draw too high. Rover will disable Aux bus automatically |
-
-## Nav Board
-
-**IP**: 192.168.2.104
-
-### Telemetry
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **GPSLatLonAlt** | 6100 | `DOUBLE_T` | 8 | [Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy, FixType, IsDifferential] (deg, deg, m, m, m, deg, ublox_navpvt fix type http://docs.ros.org/en/noetic/api/ublox_msgs/html/msg/NavPVT.html, bool) |
-| **CompassData** | 6102 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
-| **SatelliteCountData** | 6103 | `UINT8_T` | 1 | [Satellites] |
-
-### Errors
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **GPSLockError** | 6200 | `UINT8_T` | 0 |  |
-
 ## SignalStack Board
 
 **IP**: 192.168.100.101
@@ -168,16 +279,16 @@ sending and parsing RoveComm packets. These are the current implementations of R
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **OpenLoop** | 7000 | `INT16_T` | 1 | [Speed] (-1000 - 1000) -> (-100% - 100%) |
-| **SetAngleTarget** | 7001 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
-| **SetGPSTarget** | 7002 | `DOUBLE_T` | 4 | [Rover Lat, Rover Lon, Basestation Lat, Basestation Lon] (-90 - 90, -180 - 180, -90 - 90, -180 - 180) |
-| **WatchdogOverride** | 7003 | `UINT8_T` | 1 | [Enabled] |
+| **WatchdogMode** | 7000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **StackSpeed** | 7001 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **StackTargetAngle** | 7002 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
+| **StackGPSTarget** | 7003 | `FLOAT_T` | 4 | [RoverLat, RoverLon, BasestationLat, BasestationLon] (-90 - 90, -180 - 180, -90 - 90, -180 - 180) |
 
 ### Telemetry
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **CompassAngle** | 7100 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
+| **CompassHeading** | 7100 | `FLOAT_T` | 1 | [Heading] (0 - 360) |
 
 ## Arm Board
 
@@ -187,36 +298,33 @@ sending and parsing RoveComm packets. These are the current implementations of R
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **OpenLoop** | 8000 | `INT16_T` | 6 | [X, J2, J3, J4, J5, J6] (-32768 - 32767) -> (-100% - 100%) |
-| **TargetAngle** | 8001 | `FLOAT_T` | 6 | [X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg) |
-| **TargetAngleIncrement** | 8002 | `FLOAT_T` | 6 | [X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg) |
-| **GripperOpenLoop** | 8003 | `INT16_T` | 1 | [Gripper] (-32768 - 32767) -> (-100% - 100%) |
-| **IKPosition** | 8004 | `FLOAT_T` | 6 | [X, Y, Z, J4, J5, J6] (in, in, in, deg, deg, deg) |
-| **IKWristIncrement** | 8005 | `FLOAT_T` | 6 | [X, Y, Z, J4, J5, J6] (in, in, in, deg, deg, deg) |
-| **IKWorldIncrement** | 8006 | `FLOAT_T` | 6 | [TX, TY, TZ, RX, RY, RZ] (in, in, in, deg, deg, deg) |
-| **Laser** | 8007 | `UINT8_T` | 1 | [Enabled] |
-| **LinearServo** | 8008 | `UINT8_T` | 1 | [Position] (0 - 180) |
-| **Cache** | 8009 | `UINT8_T` | 1 | [Position] (0 - 180) |
-| **WatchdogOverride** | 8010 | `UINT8_T` | 1 | [Enabled] |
-| **LimitSwitchOverride** | 8011 | `UINT16_T` | 1 | [X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask override enabled) |
-| **ClosedLoopOverride** | 8012 | `UINT8_T` | 1 | [X, J2, J3, J4, J5, J6] (bitmask override enabled) |
-| **CalibrateEncoder** | 8013 | `UINT8_T` | 1 | [X, Roll] (bitmask start calibration) |
-| **SoftLimitOverride** | 8014 | `UINT16_T` | 1 | [X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask override enabled) |
-| **ArmGimbal1** | 8015 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
-| **ArmGimbal2** | 8016 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
-| **IKToolIncrement** | 8017 | `FLOAT_T` | 6 | [TX, TY, TZ, RX, RY, RZ] (in, in, in, deg, deg, deg) |
+| **WatchdogMode** | 8000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **JointSpeed** | 8001 | `INT16_T` | 5 | [J1, J2, J3, J4, J5] (-32768 - 32767) -> (-100% - 100%) |
+| **GripperSpeed** | 8002 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **JointTarget** | 8003 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
+| **JointTargetIncrement** | 8004 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
+| **IKPosition** | 8005 | `FLOAT_T` | 5 | [X, Y, Z, Pitch, Roll] (in, in, in, deg, deg) |
+| **IKPositionIncrement** | 8006 | `FLOAT_T` | 5 | [X, Y, Z, Pitch, Roll] (in, in, in, deg, deg) |
+| **Laser** | 8007 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **LinearServo** | 8008 | `UINT8_T` | 1 | [Position] (0 - 255) |
+| **Cache** | 8009 | `UINT8_T` | 1 | [Position] (0 - 255) |
+| **LimitSwitchOverride** | 8010 | `UINT8_T` | 1 | [J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled, LSB -> MSB) |
+| **SoftLimitOverride** | 8011 | `UINT8_T` | 1 | [J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask override enabled, LSB -> MSB) |
+| **ClosedLoopOverride** | 8012 | `UINT8_T` | 1 | [J1, J2, J3, J4, J5] (bitmask override enabled, LSB -> MSB) |
+| **CalibrateJoint** | 8013 | `UINT8_T` | 1 | [J1, J5] (bitmask start calibration, LSB -> MSB) |
+| **GimbalIncrement** | 8014 | `INT8_T` | 4 | [Gimbal1Pan, Gimbal1Tilt, Gimbal2Pan, Gimbal2Tilt] (deg) |
 
 ### Telemetry
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **Position** | 8100 | `FLOAT_T` | 9 | [X, J2, J3, J4, J5, J6, GX, GY, GZ] (in, deg, deg, deg, deg, deg, in, in, in) |
-| **LimitSwitch** | 8101 | `UINT16_T` | 1 | [X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask depressed) |
-| **SoftLimit** | 8102 | `UINT16_T` | 1 | [X+, X-, J2+, J2-, J3+, J3-, J4+, J4-, J5+, J5-] (bitmask triggered) |
-| **SMOCOPing** | 8103 | `UINT16_T` | 7 | [X, J2, J3, J4, J5, J6, G] (ping time ms) |
-| **Target** | 8104 | `FLOAT_T` | 6 | [X, J2, J3, J4, J5, J6] (in, deg, deg, deg, deg, deg) |
+| **JointPosition** | 8100 | `FLOAT_T` | 6 | [J1, J2, J3, J4, J5, J4toGround] (in, deg, deg, deg, deg, deg) |
+| **JointTarget** | 8101 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
+| **LimitSwitch** | 8102 | `UINT8_T` | 1 | [J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask depressed, LSB -> MSB) |
+| **SoftLimit** | 8103 | `UINT8_T` | 1 | [J1+, J1-, J2+, J2-, J3+, J3-, J4+, J4-] (bitmask triggered, LSB -> MSB) |
+| **SMoCoPing** | 8104 | `UINT16_T` | 6 | [J1, J2, J3, J4, J5, Gripper] (ping time ms) |
 
-## Auger Board
+## Science Board
 
 **IP**: 192.168.2.108
 
@@ -224,27 +332,39 @@ sending and parsing RoveComm packets. These are the current implementations of R
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **AugerAxis** | 9000 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
-| **LimitSwitchOverride** | 9001 | `UINT8_T` | 1 | [AugerAxis+, AugerAxis-] (bitmask override enabled) |
-| **CalibrateEncoder** | 9002 | `UINT8_T` | 0 | Request calibration of the AugerAxis encoder |
-| **Auger** | 9003 | `INT16_T` | 1 | [Speed] (-1000 - 1000) -> (-100% - 100%) |
-| **WatchdogOverride** | 9004 | `UINT8_T` | 1 | [Enabled] |
-| **LED** | 9005 | `UINT8_T` | 4 | [White, 365, 405, 500] (brightness 0 - 255) |
-| **AugerServo** | 9006 | `INT16_T` | 2 | [AFFilters, SoilTrapdoor] (0 - 180) |
-| **AugerGimbal** | 9007 | `INT16_T` | 2 | [Pan, Tilt] (0 - 180) |
+| **WatchdogMode** | 9000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **GantrySpeed** | 9001 | `INT16_T` | 2 | [ScienceGantry, AugerGantry] (-32768 - 32767) -> (-100% - 100%) |
+| **LimitSwitchOverride** | 9002 | `UINT8_T` | 1 | [ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask override enabled, LSB -> MSB) |
+| **CalibrateGantry** | 9003 | `UINT8_T` | 1 | [ScienceGantry, AugerGantry] (bitmask start calibration, LSB -> MSB) |
+| **AugerSpeed** | 9004 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **AutoFluorescenceLED** | 9005 | `UINT8_T` | 1 | [State] (Enum AFLEDState) |
+| **SoilDistributionServoPosition** | 9006 | `UINT8_T` | 2 | [Servo1, Servo2] (0 - 255) |
+| **ChemicalWashServoPosition** | 9007 | `UINT8_T` | 2 | [Servo1, Servo2] (0 - 255) |
+| **GimbalIncrement** | 9008 | `INT8_T` | 2 | [Pan, Tilt] (deg) |
+| **UVVisAmplification** | 9009 | `UINT8_T` | 1 | [0: None, 1: Amp1, 2: Amp2, 3: Amp3] |
+| **UVVisLEDMode** | 9010 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
+| **UVVisReadingRequest** | 9011 | `UINT8_T` | 0 | Request UV Vis reading of chemical absorbance |
 
 ### Telemetry
 
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
-| **Position** | 9100 | `FLOAT_T` | 1 | [AugerAxis] (in) |
-| **AugerSpeed** | 9101 | `FLOAT_T` | 1 | [AugerSpeed] (rpm) |
-| **LimitSwitch** | 9102 | `UINT8_T` | 1 | [AugerAxis+, AugerAxis-] (bitmask depressed) |
-| **Environmental** | 9103 | `FLOAT_T` | 2 | [Temperature, Humidity] (C, relative %) |
-| **AugerCurrent** | 9104 | `FLOAT_T` | 1 | [AugerCurrent] (A) |
-| **SMOCOPing** | 9105 | `UINT16_T` | 1 | [AugerAxis] (ping time ms) |
-| **LEDStatus** | 9106 | `INT32_T` | 1 | [LEDTimer] (ms) |
+| **Position** | 9100 | `FLOAT_T` | 2 | [ScienceGantry, AugerGantry] (in, in) |
+| **AugerSpeed** | 9101 | `FLOAT_T` | 1 | [Speed] (rpm) |
+| **LimitSwitch** | 9102 | `UINT8_T` | 1 | [ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask depressed, LSB -> MSB) |
+| **SensorHubs** | 9103 | `FLOAT_T` | 2 | [Temperature, Humidity] (C, relative %) |
+| **UVVisReading** | 9104 | `UINT16_T` | 1 | [Absorption] (0 - 65535) -> (0% - 100%) |
+| **AugerCurrent** | 9105 | `FLOAT_T` | 1 | [Current] (A) |
+| **SMoCoPing** | 9106 | `UINT16_T` | 2 | [ScienceGantry, AugerGantry] (ping time ms) |
 
+### Enums
+
+**AFLEDState**
+```
+0: OFF
+1: WHITE
+2: UV
+```
 ## Autonomy Board
 
 **IP**: 192.168.3.100
@@ -265,6 +385,8 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | **SetLoggingLevels** | 11009 | `UINT8_T` | 3 | [Enum (AUTONOMYLOG), Enum (AUTONOMYLOG), Enum (AUTONOMYLOG)] {Console, File, RoveComm} |
 | **AddObstacle** | 11010 | `DOUBLE_T` | 3 | [Lat, Lon, ObstacleRadius (meters)] |
 | **ClearObstacles** | 11011 | `UINT8_T` | 1 | Clear queued permanent obstacles. |
+| **DriveClawAxis** | 11012 | `FLOAT_T` | 1 | [Motor Power] (-1.0 - 1.0) |
+| **DriveClawEndEffector** | 11013 | `FLOAT_T` | 1 | [Motor Power] (-1.0 - 1.0) |
 
 ### Telemetry
 
@@ -382,14 +504,10 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
 | **TakePhoto** | 14000 | `UINT8_T` | 1 | [Camera] |
-| **ToggleStream** | 14001 | `UINT8_T` | 2 | [Camera, Action] (id, 0: Shutdown 1: Startup 2: Restart) |
-| **AdjustBrightness** | 14002 | `UINT8_T` | 2 | [Camera, Brightness] (id, 0 - 255) |
-| **AdjustContrast** | 14003 | `UINT8_T` | 2 | [Camera, Contrast] (id, 0 - 255) |
-| **AdjustSaturation** | 14004 | `UINT8_T` | 2 | [Camera, Saturation] (id, 0 - 255) |
-| **AdjustHue** | 14005 | `UINT8_T` | 2 | [Camera, Hue] (id, 0 - 255) |
-| **SetWhiteBalance** | 14008 | `UINT8_T` | 2 | [Camera, Temperature] |
-| **AdjustBacklightContrast** | 14009 | `UINT8_T` | 2 | [Camera, BacklightContrast] |
-| **SetExposure** | 14010 | `INT32_T` | 2 | [Camera, Exposure] |
+| **TakePano** | 14001 | `UINT8_T` | 1 | [Camera] |
+| **ToggleStream** | 14002 | `UINT8_T` | 2 | [Camera, Action] (id, 0: Shutdown 1: Startup 2: Restart) |
+| **SetStreamBinaryArguments** | 14011 | `CHAR` | 16384 | [Arguments] (0x1f delimited, 0x00 terminated list with maximum length of 16383 characters for RPi-Camera/config.toml/ffmpeg_arguments, first byte is camera index. See RPI-Camera/config.toml for substitutions) |
+| **SetPictureArguments** | 14012 | `CHAR` | 16384 | [Arguments] (0x1f delimited, 0x00 terminated list with maximum length of 16383 characters for RPi-Camera/config.toml/picture_arguments, first byte is camera index. See RPI-Camera/config.toml for substitutions) |
 
 ### Telemetry
 
@@ -404,44 +522,6 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | name | dataId | type | count | description |
 | :--- | ------ | ---- | ----- | ----------- |
 | **CameraUnavailable** | 14200 | `UINT8_T` | 1 | [Camera] (id) Camera has errored and stopped streaming |
-
-## Raman Board
-
-**IP**: 192.168.3.105
-
-### Commands
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **InstrumentsAxis** | 16000 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
-| **LimitSwitchOverride** | 16001 | `UINT8_T` | 1 | [InstrumentsAxis+, InstrumentsAxis-] (bitmask override enabled) |
-| **CalibrateEncoder** | 16002 | `UINT8_T` | 0 | Request calibration of the InstrumentsAxis encoder |
-| **WatchdogOverride** | 16003 | `UINT8_T` | 1 | [Enabled] |
-| **Laser** | 16004 | `UINT8_T` | 1 | [Enabled] |
-| **RequestRamanReading** | 16005 | `UINT32_T` | 2 | [Integration Time, Sample Count] (ms, n) |
-
-### Telemetry
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **Position** | 16100 | `FLOAT_T` | 2 | [InstrumentsAxis, TOF] (mm, mm) |
-| **LimitSwitch** | 16101 | `UINT8_T` | 1 | [InstrumentsAxis+, InstrumentsAxis-] (bitmask depressed) |
-| **RamanReading_Part1** | 16102 | `UINT16_T` | 512 | Raman CCD elements 0-511 |
-| **RamanReading_Part2** | 16103 | `UINT16_T` | 512 | Raman CCD elements 512-1023 |
-| **RamanReading_Part3** | 16104 | `UINT16_T` | 512 | Raman CCD elements 1024-1535 |
-| **RamanReading_Part4** | 16105 | `UINT16_T` | 512 | Raman CCD elements 1536-2047 |
-| **RamanReading_Part5** | 16106 | `UINT16_T` | 512 | Raman CCD elements 2048-2559 |
-| **SMOCOPing** | 16107 | `UINT16_T` | 1 | [InstrumentsAxis] (ping time ms) |
-
-## DroneGPS Board
-
-**IP**: 192.168.100.102
-
-### Telemetry
-
-| name | dataId | type | count | description |
-| :--- | ------ | ---- | ----- | ----------- |
-| **DronePose** | 17100 | `DOUBLE_T` | 9 | [Lat, Lon, Alt, HorizontalAccuracy, VerticalAccuracy, HeadingAccuracy, FixType, Heading, Satellites] (deg, deg, m, m, m, deg, Ardupilot GPS fix type https://mavlink.io/en/messages/common.html#GPS_FIX_TYPE, 0 - 360, Satellite number) |
 
 ## RoveSoSimulator Board
 
