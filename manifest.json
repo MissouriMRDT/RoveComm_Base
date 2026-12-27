@@ -726,6 +726,13 @@
         },
         "Science": {
             "Ip": "192.168.2.108",
+            "Enums": {
+                "AFLEDState": {
+                    "OFF": 0,
+                    "WHITE": 1,
+                    "UV": 2
+                }
+            },
             "Commands": {
                 "WatchdogMode": {
                     "dataId": 9000,
@@ -757,7 +764,7 @@
                     "dataCount": 1,
                     "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "AutoFluorescenceLED": {
+                "AutofluorescenceLED": {
                     "dataId": 9005,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
@@ -842,13 +849,6 @@
                     "dataType": "UINT16_T",
                     "dataCount": 2,
                     "comments": "[ScienceGantry, AugerGantry] (ping time ms)"
-                }
-            },
-            "Enums": {
-                "AFLEDState": {
-                    "OFF": 0,
-                    "WHITE": 1,
-                    "UV": 2
                 }
             }
         },
