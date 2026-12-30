@@ -617,7 +617,7 @@
                     "dataCount": 1,
                     "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "JointTarget": {
+                "SetJointTarget": {
                     "dataId": 8003,
                     "dataType": "FLOAT_T",
                     "dataCount": 5,
@@ -751,13 +751,13 @@
                     "dataCount": 1,
                     "comments": "[ScienceGantry, AugerGantry] (bitmask start calibration, LSB -> MSB)"
                 },
-                "AugerSpeed": {
+                "SetAugerSpeed": {
                     "dataId": 9004,
                     "dataType": "INT16_T",
                     "dataCount": 1,
                     "comments": "[Speed] (-32768 - 32767) -> (-100% - 100%)"
                 },
-                "AutoFluorescenceLED": {
+                "AutofluorescenceLED": {
                     "dataId": 9005,
                     "dataType": "UINT8_T",
                     "dataCount": 1,
@@ -938,6 +938,12 @@
                     "dataType": "FLOAT_T",
                     "dataCount": 1,
                     "comments": "[Motor Power] (-1.0 - 1.0)"
+                },
+                "BootAutonomy": {
+                    "dataId": 11014,
+                    "dataType": "UINT8_T",
+                    "dataCount": 1,
+                    "comments": "Boot Autonomy binary"
                 }
             },
             "Telemetry": {
