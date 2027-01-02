@@ -301,7 +301,7 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | **WatchdogMode** | 8000 | `UINT8_T` | 1 | [0: Disabled, 1: Enabled] |
 | **JointSpeed** | 8001 | `INT16_T` | 5 | [J1, J2, J3, J4, J5] (-32768 - 32767) -> (-100% - 100%) |
 | **GripperSpeed** | 8002 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
-| **JointTarget** | 8003 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
+| **SetJointTarget** | 8003 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
 | **JointTargetIncrement** | 8004 | `FLOAT_T` | 5 | [J1, J2, J3, J4, J5] (in, deg, deg, deg, deg) |
 | **IKPosition** | 8005 | `FLOAT_T` | 5 | [X, Y, Z, Pitch, Roll] (in, in, in, deg, deg) |
 | **IKPositionIncrement** | 8006 | `FLOAT_T` | 5 | [X, Y, Z, Pitch, Roll] (in, in, in, deg, deg) |
@@ -336,8 +336,8 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | **GantrySpeed** | 9001 | `INT16_T` | 2 | [ScienceGantry, AugerGantry] (-32768 - 32767) -> (-100% - 100%) |
 | **LimitSwitchOverride** | 9002 | `UINT8_T` | 1 | [ScienceGantry+, ScienceGantry-, AugerGantry+, AugerGantry-] (bitmask override enabled, LSB -> MSB) |
 | **CalibrateGantry** | 9003 | `UINT8_T` | 1 | [ScienceGantry, AugerGantry] (bitmask start calibration, LSB -> MSB) |
-| **AugerSpeed** | 9004 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
-| **AutoFluorescenceLED** | 9005 | `UINT8_T` | 1 | [State] (Enum AFLEDState) |
+| **SetAugerSpeed** | 9004 | `INT16_T` | 1 | [Speed] (-32768 - 32767) -> (-100% - 100%) |
+| **AutofluorescenceLED** | 9005 | `UINT8_T` | 1 | [State] (Enum AFLEDState) |
 | **SoilDistributionServoPosition** | 9006 | `UINT8_T` | 2 | [Servo1, Servo2] (0 - 255) |
 | **ChemicalWashServoPosition** | 9007 | `UINT8_T` | 2 | [Servo1, Servo2] (0 - 255) |
 | **GimbalIncrement** | 9008 | `INT8_T` | 2 | [Pan, Tilt] (deg) |
@@ -387,6 +387,7 @@ sending and parsing RoveComm packets. These are the current implementations of R
 | **ClearObstacles** | 11011 | `UINT8_T` | 1 | Clear queued permanent obstacles. |
 | **DriveClawAxis** | 11012 | `FLOAT_T` | 1 | [Motor Power] (-1.0 - 1.0) |
 | **DriveClawEndEffector** | 11013 | `FLOAT_T` | 1 | [Motor Power] (-1.0 - 1.0) |
+| **BootAutonomy** | 11014 | `UINT8_T` | 1 | Boot Autonomy binary |
 
 ### Telemetry
 
